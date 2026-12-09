@@ -346,7 +346,20 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
 .post-line{display:flex;align-items:flex-start;column-gap:8px;min-height:1.65em;white-space:pre-wrap;overflow-wrap:anywhere}
 .post-line-text{flex:1 1 auto;min-width:0}
 .post-line>.deck-portraits{flex:0 0 auto;max-width:none;align-self:center;margin-left:auto}
-@media(max-width:599px){.post-line>.deck-portraits .hero-portrait{width:24px;height:24px}}
+.post-line>.line-badges{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;align-self:center;margin-left:auto;min-width:0}
+.post-line>.line-badges .deck-portraits{flex:0 0 auto;max-width:none;margin:0}
+@media(max-width:599px){.post-line .deck-portraits .hero-portrait{width:24px;height:24px}}
+/* 펫 얼굴 (pets/*.webp) */
+.post-line>.line-badges .pet-portraits{margin-left:5px;padding-left:5px;border-left:1px solid #4d4230}
+.pet-portraits{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.pet-portraits::before{content:'펫';font-size:10px;font-weight:900;line-height:1;margin-right:2px;color:#d9b06a}
+.pet-portraits .pet-portrait{width:25px;height:25px;border-radius:7px;object-fit:cover;border:1px solid #b98b3f;flex-shrink:0;display:block;background:#2b2418}
+@media(max-width:599px){.pet-portraits .pet-portrait{width:24px;height:24px}}
+/* 모바일에서는 조합 줄의 얼굴·펫을 본문 아랫줄 오른쪽으로 내려 글줄이 눌리지 않게 합니다. */
+@media(max-width:599px){
+ .post-line{flex-wrap:wrap;row-gap:2px}
+ .post-line>.line-badges{margin:2px 0 5px}
+}
 .post{background:#151c24;border:1px solid #374552;border-radius:14px;padding:14px}
 .post .title{font-size:16px}.post-body{color:#d8e0e8}.post-author{color:#ffd17d}
 .badge{background:#5a1c26;border-color:#a12d3b;color:#ffd7dc}
@@ -788,6 +801,81 @@ function deckPortraitsHtml(tokens){
  if(!files.length)return '';
  return `<span class="deck-portraits">${files.map(f=>`<img class="hero-portrait" src="heroes/${f}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`).join('')}</span>`;
 }
+// ── 펫 얼굴 이미지 (pets/*.webp) ──
+// 세나리뷰 펫 자료 44종. 영웅 이름과 헷갈리지 않도록 이름이 정확히 일치할 때만 펫으로 봅니다.
+const PET_FILES={
+ "R-rl":{"file":"r_rl.webp","grade":"uncommon"},
+ "노트":{"file":"note.webp","grade":"uncommon"},
+ "니나":{"file":"nina.webp","grade":"rare"},
+ "니키":{"file":"niki.webp","grade":"uncommon"},
+ "더지":{"file":"deoji.webp","grade":"epic"},
+ "델로":{"file":"dello.webp","grade":"legendary"},
+ "두":{"file":"du.webp","grade":"epic"},
+ "라구리":{"file":"raguri.webp","grade":"rare"},
+ "루":{"file":"lu.webp","grade":"legendary"},
+ "리첼":{"file":"richel.webp","grade":"legendary"},
+ "리쿠":{"file":"riku.webp","grade":"uncommon"},
+ "멜패로":{"file":"melpaero.webp","grade":"legendary"},
+ "뮤뮤":{"file":"myumyu.webp","grade":"rare"},
+ "미믹":{"file":"mimic.webp","grade":"epic"},
+ "믹":{"file":"mik.webp","grade":"epic"},
+ "베이":{"file":"bei.webp","grade":"uncommon"},
+ "사란":{"file":"saran.webp","grade":"rare"},
+ "세리":{"file":"seri.webp","grade":"uncommon"},
+ "아야":{"file":"aya.webp","grade":"rare"},
+ "아이반":{"file":"aivan.webp","grade":"uncommon"},
+ "에리":{"file":"eri.webp","grade":"epic"},
+ "연지":{"file":"yeonji.webp","grade":"legendary"},
+ "요랑":{"file":"yorang.webp","grade":"legendary"},
+ "윈디":{"file":"windi.webp","grade":"legendary"},
+ "유":{"file":"yu.webp","grade":"legendary"},
+ "유우":{"file":"yuu.webp","grade":"uncommon"},
+ "이그리트":{"file":"igrit.webp","grade":"epic"},
+ "이린":{"file":"irin.webp","grade":"legendary"},
+ "제니퍼":{"file":"jennifer.webp","grade":"uncommon"},
+ "제브":{"file":"zeb.webp","grade":"legendary"},
+ "제오":{"file":"zeo.webp","grade":"legendary"},
+ "쥬시":{"file":"jyusi.webp","grade":"uncommon"},
+ "카람":{"file":"karam.webp","grade":"legendary"},
+ "카렌":{"file":"karen.webp","grade":"uncommon"},
+ "카마도 네즈코":{"file":"nezuko.webp","grade":"legendary"},
+ "크로아":{"file":"kroa.webp","grade":"uncommon"},
+ "크리":{"file":"kri.webp","grade":"legendary"},
+ "파라곤":{"file":"paragon.webp","grade":"uncommon"},
+ "파이크":{"file":"pike.webp","grade":"legendary"},
+ "푸리":{"file":"puri.webp","grade":"rare"},
+ "풍소협":{"file":"pungsop.webp","grade":"rare"},
+ "해르피":{"file":"haerpi.webp","grade":"rare"},
+ "헤리핀":{"file":"heripin.webp","grade":"uncommon"},
+ "헬레핀":{"file":"helepin.webp","grade":"uncommon"}
+};
+const PET_LIST=Object.keys(PET_FILES).map(name=>({name,file:PET_FILES[name].file,grade:PET_FILES[name].grade}));
+const PET_INDEX=(()=>{const m={};for(const p of PET_LIST){const k=heroFaceKey(p.name);if(k&&!m[k])m[k]=p;}return m})();
+// 이름 앞뒤가 글자가 아닌 경계일 때만 인정합니다. ('루'가 '루디' 안에서 잡히지 않게)
+function petNameIndex(text,name){
+ const t=String(text||'');let from=0;
+ const boundary=ch=>!ch||/[\s,，、/·|+＋()（）[\]{}:：]/.test(ch);
+ while(true){
+   const at=t.indexOf(name,from);
+   if(at<0)return -1;
+   if(boundary(at===0?'':t[at-1])&&boundary(t[at+name.length]||''))return at;
+   from=at+1;
+ }
+}
+function petsInText(text){
+ return PET_LIST.map(p=>({p,at:petNameIndex(text,p.name)})).filter(x=>x.at>=0)
+   .sort((a,b)=>a.at-b.at).slice(0,3).map(x=>x.p);
+}
+// `펫: 제오` 줄이거나, 영웅 2명 이상이 이어진 조합 줄 끝의 `+ 제오, 이린`만 펫으로 읽습니다.
+function petsInLine(line){
+ const raw=String(line||'').trim();
+ if(!raw)return [];
+ const label=raw.search(/펫\s*[:：]/);
+ if(label>=0)return petsInText(raw.slice(label));
+ const plus=Math.max(raw.lastIndexOf('+'),raw.lastIndexOf('＋'));
+ if(plus<0||lineHeroFiles(raw).length<2)return [];
+ return petsInText(raw.slice(plus+1));
+}
 // ── 본문 조합 줄 영웅 얼굴 ──
 // `선란 · 오르카 · 이브 (선오쁘)`처럼 영웅 2명 이상이 한 줄에 이어진 덱 조합 줄에만 얼굴을 붙입니다.
 // `선란: 효공공공` / `이브(쁘): 조율자` / `스순: 선2 → 쁘2` 같은 세팅·스킬 줄은 제외합니다.
@@ -821,8 +909,12 @@ function postBodyHtml(text,titleTokens){
  const titleFiles=[...new Set((titleTokens||[]).map(heroFaceFile).filter(Boolean))];
  return String(text??'').replace(/\r/g,'').split('\n').map(line=>{
    const files=guideComboFiles(line,titleFiles).slice(0,5);
-   if(!files.length)return `<div class="post-line">${esc(line)}</div>`;
-   return `<div class="post-line"><span class="post-line-text">${esc(line)}</span><span class="deck-portraits">${files.map(f=>`<img class="hero-portrait" src="heroes/${f}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`).join('')}</span></div>`;
+   const pets=petsInLine(line);
+   if(!files.length&&!pets.length)return `<div class="post-line">${esc(line)}</div>`;
+   const faces=files.length?`<span class="deck-portraits">${files.map(f=>`<img class="hero-portrait" src="heroes/${f}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`).join('')}</span>`:'';
+   const petHtml=pets.length?`<span class="pet-portraits" aria-label="펫">${pets.map(p=>`<img class="pet-portrait" src="pets/${p.file}" alt="${esc(p.name)} 펫" title="펫 · ${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'">`).join('')}</span>`:'';
+   const badges=faces||petHtml?`<span class="line-badges">${faces}${petHtml}</span>`:'';
+   return `<div class="post-line"><span class="post-line-text">${esc(line)}</span>${badges}</div>`;
  }).join('');
 }
 function toggleCharacter(name){
@@ -908,7 +1000,7 @@ function addSameTitleById(id){
 }
 
 function openPostEditor(p=null,preset=null){
- $('modalBox').innerHTML=`<h2>${p?'공략 수정':'공략 작성'}</h2><select id="pCat"><option>길드전</option><option>공성전</option><option>파괴신</option></select><input id="pTitle" placeholder="제목" value="${esc(p?.title||preset?.title||'')}"><input id="pFormation" placeholder="진형 (예: 기본 진형, 보호 진형)" value="${esc(p?.formation||'')}"><textarea id="pBody" placeholder="공략 내용">${esc(bulkStripMarker(p?.content??p?.body??''))}</textarea><label style="display:block;font-weight:900;margin-top:4px">🏷️ 공략 상태</label><select id="pStatus"><option value="검증완료">✅ 검증완료</option><option value="테스트중">🧪 테스트중</option><option value="구버전">⚠️ 구버전</option></select><label class="upload-label" for="pImages">📷 사진 선택 (여러 장 가능)</label><input id="pImages" type="file" accept="image/*" multiple style="display:none" onchange="showFileCount()"><div id="fileCount" class="upload-note">${p&&getImages(p).length?'기존 사진 '+getImages(p).length+'장 · 새 사진을 선택하면 추가됩니다.':'선택된 사진 없음'}</div><button class="btn" onclick="savePost('${p?.id||''}')">저장</button><div style="height:8px"></div><button class="btn secondary" onclick="closeModal()">취소</button>`;
+ $('modalBox').innerHTML=`<h2>${p?'공략 수정':'공략 작성'}</h2><select id="pCat"><option>길드전</option><option>공성전</option><option>파괴신</option></select><input id="pTitle" placeholder="제목" value="${esc(p?.title||preset?.title||'')}"><input id="pFormation" placeholder="진형 (예: 기본 진형, 보호 진형)" value="${esc(p?.formation||'')}"><textarea id="pBody" placeholder="공략 내용">${esc(bulkStripMarker(p?.content??p?.body??''))}</textarea><div class="upload-note" style="color:#d9b06a">🐾 조합 줄 끝에 <b>+ 제오</b>처럼 펫 이름을 적으면 카드에 펫 얼굴이 함께 표시됩니다.</div><label style="display:block;font-weight:900;margin-top:4px">🏷️ 공략 상태</label><select id="pStatus"><option value="검증완료">✅ 검증완료</option><option value="테스트중">🧪 테스트중</option><option value="구버전">⚠️ 구버전</option></select><label class="upload-label" for="pImages">📷 사진 선택 (여러 장 가능)</label><input id="pImages" type="file" accept="image/*" multiple style="display:none" onchange="showFileCount()"><div id="fileCount" class="upload-note">${p&&getImages(p).length?'기존 사진 '+getImages(p).length+'장 · 새 사진을 선택하면 추가됩니다.':'선택된 사진 없음'}</div><button class="btn" onclick="savePost('${p?.id||''}')">저장</button><div style="height:8px"></div><button class="btn secondary" onclick="closeModal()">취소</button>`;
  $('modal').classList.remove('hidden');
  if(p){
   $('pCat').value=(p.category||p.cat)==='강림'?'공성전':(p.category||p.cat||'길드전');
