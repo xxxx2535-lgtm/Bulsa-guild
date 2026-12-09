@@ -332,6 +332,12 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
 .deck-number{flex:0 0 31px;width:31px;height:31px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#303a48;color:#fff;font-size:15px;font-weight:900;margin-right:2px}
 .deck-title-wrap{flex:1;min-width:0}
 .deck-head .deck-count{align-self:flex-start}
+/* 영웅 얼굴 이미지: 캐릭터 필터 버튼과 덱 카드 머리에 표시 */
+.filter-chip{display:inline-flex;align-items:center;gap:6px}
+.hero-face{width:20px;height:20px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0;display:block;background:#2b3541}
+.deck-portraits{display:flex;align-items:center;gap:3px;min-width:0;flex:0 1 auto;overflow:hidden;max-width:60%}
+.deck-portraits .hero-portrait{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid #51616f;flex-shrink:0;display:block;background:#2b3541}
+@media(max-width:599px){.deck-portraits .hero-portrait{width:26px;height:26px}}
 .post{background:#151c24;border:1px solid #374552;border-radius:14px;padding:14px}
 .post .title{font-size:16px}.post-body{color:#d8e0e8}.post-author{color:#ffd17d}
 .badge{background:#5a1c26;border-color:#a12d3b;color:#ffd7dc}
@@ -722,6 +728,57 @@ function deckTokens(title){
  // Titles are character names separated by whitespace or commas; concatenated names stay one token.
  return [...new Set(searchableDeckTitle(title).normalize('NFKC').split(/[\s,，、]+/u).map(x=>x.trim()).filter(Boolean))];
 }
+// ── 영웅 얼굴 이미지 (heroes/*.png) ──
+// 이름은 공백·기호를 지운 형태로 비교하고, 길드에서 쓰는 줄임말도 함께 매칭합니다.
+const HERO_FACE_FILES={
+ "겔리두스":"geliduce.png","관우":"gwanu.png","기유":"giyu_awaken.png","나타":"nata.png","노호":"noho.png","녹스":"nox_awaken.png",
+ "니아":"nia.png","데이지":"daisy.png","델론즈":"delonze_awaken.png","동영":"dongyoung_awaken.png","돼오":"doaeo.png","라니아":"lania.png",
+ "라드그리드":"radgrid.png","라이언":"ryan.png","라쿤":"racoon.png","란드그리드":"randgrid.png","레긴레이프":"regeneripe.png","레오":"leo.png",
+ "레이":"rei.png","레이첼":"rachel.png","로지":"logi.png","루디":"rudy_awaken.png","루리":"ruri.png","루시":"lucy.png",
+ "룩":"rook.png","리":"lee_awaken.png","리나":"rina.png","린":"rin.png","링링":"lingling.png","메이":"mei.png",
+ "멜키르":"melkir.png","미스트":"mist.png","미호":"miho.png","밀리아":"millia.png","바네사":"vanessa.png","바엘":"bael_awaken.png",
+ "발리스타":"ballista.png","백각":"baekgak.png","백룡":"baekryong.png","베인":"bane.png","벨리카":"belica_awaken.png","브란즈&브란셀":"branz_brashell.png",
+ "블랙로즈":"blackrose.png","비담":"bidam.png","비스킷":"biscuit.png","빅토리아":"victoria.png","사라":"sara.png","샤오":"syao.png",
+ "선란":"sunran_awaken.png","성진우":"sungjinwoo.png","세라":"sera.png","세인":"sain.png","소교":"sogyo.png","소이":"soi.png",
+ "손오공":"sonogong.png","스니퍼":"sniper.png","스쿨드":"skuld_awaken.png","스파이크":"spike.png","시노부":"shinobu_awaken.png","실베스타":"silvesta_awaken.png",
+ "실비아":"silvia.png","아가츠마 젠이츠":"zenitsu_awaken.png","아라곤":"aragon.png","아리스":"aris_awaken.png","아리엘":"ariel.png","아멜리아":"amelia.png",
+ "아수라":"asura.png","아일린":"eileen_awaken.png","아킬라":"akilla.png","에반":"evan.png","에스파다":"espada.png","에이스":"ace.png",
+ "엘리스":"eris.png","엘리시아":"ellisia.png","여포":"yeopo.png","연희":"yeonhee.png","오르카":"orkah_awaken.png","오를리":"orly.png",
+ "오목":"omok.png","유리":"yuri.png","유신":"yushin.png","유이":"yui.png","유진호":"yujinho.png","윤건":"yoongun_awaken.png",
+ "이브":"eve_awaken.png","이주희":"leejuhee.png","제이브":"jave.png","제인":"jane.png","조운":"jowoon.png","조커":"joker.png",
+ "쥬다스":"judas_awaken.png","쥬리":"juri.png","쥬피":"jupi.png","지크":"zik.png","진":"jin.png","차해인":"chahein.png",
+ "챈슬러":"chancellor.png","초선":"chosun.png","카구라":"kagura.png","카론":"karon.png","카르마":"karma.png","카린":"karin.png",
+ "카마도 탄지로":"tanjiro_awaken.png","카일":"kyle.png","칼 헤론":"kalheron.png","캐티":"catty.png","콜트":"colt.png","크리스":"chris.png",
+ "클라한":"klahan.png","클레미스":"clemyth_awaken.png","클레오":"cleo.png","클로에":"cloe.png","키리엘":"kiriel.png","타카":"taka.png",
+ "태오":"taeo.png","트루드":"trude.png","파스칼":"pascal.png","파이":"pi_awaken.png","팔라누스":"palanus.png","풍연":"pungyeon.png",
+ "프레이야":"freya.png","플라튼":"platen.png","하연":"hayeon_awaken.png","헤브니아":"hevnia_awaken.png","헬레니아":"helenia_awaken.png","호킨":"hokin.png"
+};
+const HERO_FACE_ALIASES={"실베":"실베스타","란드":"란드그리드","라드":"라드그리드","레긴":"레긴레이프","브브":"브란즈&브란셀","탄지로":"카마도 탄지로","젠이츠":"아가츠마 젠이츠","시노부":"코쵸우 시노부","칼헤론":"칼 헤론","엘리":"엘리시아","팔라":"팔라누스","스쿨":"스쿨드","클레":"클레미스","프레":"프레이야","아멜":"아멜리아","벨리":"벨리카","해인":"차해인","진우":"성진우","주희":"이주희"};
+function heroFaceKey(name){
+ return String(name||'').normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/[\s\p{P}\p{S}]+/gu,'');
+}
+const HERO_FACE_INDEX=(()=>{const m={};for(const n in HERO_FACE_FILES){const k=heroFaceKey(n);if(k&&!m[k])m[k]=HERO_FACE_FILES[n]}return m})();
+const HERO_FACE_ALIAS_INDEX=(()=>{const m={};for(const a in HERO_FACE_ALIASES){const k=heroFaceKey(a);if(k&&!m[k])m[k]=HERO_FACE_ALIASES[a]}return m})();
+function heroFaceFile(name){
+ const key=heroFaceKey(name);
+ if(!key)return '';
+ if(HERO_FACE_INDEX[key])return HERO_FACE_INDEX[key];
+ const target=HERO_FACE_ALIAS_INDEX[key];
+ if(target&&HERO_FACE_INDEX[heroFaceKey(target)])return HERO_FACE_INDEX[heroFaceKey(target)];
+ // "칼", "헤론"처럼 한 영웅의 이름이 두 토큰으로 갈린 경우를 위해 끝글자 일치도 인정합니다.
+ if(key.length>=2){let best='';for(const n in HERO_FACE_INDEX){if(n.length>key.length&&n.endsWith(key)&&(!best||n.length<best.length))best=n}if(best)return HERO_FACE_INDEX[best]}
+ return '';
+}
+function heroFaceImg(name,cls){
+ const file=heroFaceFile(name);
+ if(!file)return '';
+ return `<img class="${cls}" src="heroes/${file}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`;
+}
+function deckPortraitsHtml(tokens){
+ const files=[...new Set((tokens||[]).map(heroFaceFile).filter(Boolean))].slice(0,6);
+ if(!files.length)return '';
+ return `<span class="deck-portraits">${files.map(f=>`<img class="hero-portrait" src="heroes/${f}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`).join('')}</span>`;
+}
 function toggleCharacter(name){
  if(selectedCharacters.has(name))selectedCharacters.delete(name);else selectedCharacters.add(name);
  renderPosts();
@@ -759,7 +816,7 @@ function renderPosts(){
  const previewCharacters=allCharacters.filter(n=>selectedCharacters.has(n)).concat(allCharacters.filter(n=>!selectedCharacters.has(n))).slice(0,CHARACTER_FILTER_PREVIEW);
  const visibleCharacters=characterFilterExpanded?allCharacters:previewCharacters;
  const hiddenCount=allCharacters.length-visibleCharacters.length;
- const chips=guildWarMode?`<div class="character-filter"><div class="filter-heading">🔎 캐릭터별 공략 찾기</div><div class="filter-hint">여러 명을 선택하면 모두 포함된 덱만 나옵니다. · 제목에서 자동 생성</div><div class="filter-chips"><button class="filter-chip ${selectedCharacters.size===0?'selected':''}" onclick="clearCharacters()">전체</button>${visibleCharacters.map(n=>`<button class="filter-chip ${selectedCharacters.has(n)?'selected':''}" onclick='toggleCharacter(${JSON.stringify(n)})'>${esc(n)}</button>`).join('')}</div>${allCharacters.length>CHARACTER_FILTER_PREVIEW?`<button type="button" class="character-more-btn" onclick="toggleCharacterFilter()" aria-expanded="${characterFilterExpanded}" aria-label="캐릭터 필터 ${characterFilterExpanded?'접기':'펼치기'}">${characterFilterExpanded?'▲ 접기':`＋ ${hiddenCount}명 더보기 ▼`}</button>`:''}</div>`:'';
+ const chips=guildWarMode?`<div class="character-filter"><div class="filter-heading">🔎 캐릭터별 공략 찾기</div><div class="filter-hint">여러 명을 선택하면 모두 포함된 덱만 나옵니다. · 제목에서 자동 생성</div><div class="filter-chips"><button class="filter-chip ${selectedCharacters.size===0?'selected':''}" onclick="clearCharacters()">전체</button>${visibleCharacters.map(n=>`<button class="filter-chip ${selectedCharacters.has(n)?'selected':''}" onclick='toggleCharacter(${JSON.stringify(n)})'>${heroFaceImg(n,'hero-face')}${esc(n)}</button>`).join('')}</div>${allCharacters.length>CHARACTER_FILTER_PREVIEW?`<button type="button" class="character-more-btn" onclick="toggleCharacterFilter()" aria-expanded="${characterFilterExpanded}" aria-label="캐릭터 필터 ${characterFilterExpanded?'접기':'펼치기'}">${characterFilterExpanded?'▲ 접기':`＋ ${hiddenCount}명 더보기 ▼`}</button>`:''}</div>`:'';
  const authorChips=`<div class="author-filter"><div class="author-filter-heading">✍️ 작성자 선택 <span style="font-size:10px;color:#93a1b2;font-weight:500">· 버튼을 누르면 해당 작성자 공략만 표시</span></div><div class="author-filter-chips"><button type="button" class="author-filter-chip ${!selectedAuthor?'selected':''}" onclick='selectGuideAuthor("")'>전체</button>${allAuthors.map(n=>`<button type="button" class="author-filter-chip ${selectedAuthor===n?'selected':''}" onclick='selectGuideAuthor(${JSON.stringify(n)})'>${esc(n)}</button>`).join('')}</div></div>`;
  const filters=chips+authorChips;
  if(!a.length){$('postList').innerHTML=filters+`<div class="card"><div class="small">${q||selectedCharacters.size||selectedAuthor?'조건에 맞는 공략이 없습니다.':'등록된 공략이 없습니다.'}</div></div>`;return;}
@@ -768,7 +825,7 @@ function renderPosts(){
  $('postList').innerHTML=filters+`<div class="small" style="margin:0 0 10px">📚 ${groups.size}개 덱 · 공략 ${a.length}개</div>`+[...groups.entries()].map(([key,group],deckIndex)=>{
    const first=group[0],open=expandedGuideGroups.has(key),authors=[...new Set(group.map(p=>p.author_nickname||'알 수 없음'))];
    const tokens=deckTokens(first.title);
-   return guildWarMode?`<div class="deck-card" onclick='toggleGuideGroup(${JSON.stringify(key)})'><div class="deck-head"><span class="deck-number">${deckIndex+1}</span><div class="deck-title-wrap"><div class="deck-name">${esc(first.title)}</div></div><span class="deck-count">공략 ${group.length}개</span></div><div class="deck-tags" style="margin-top:9px">${tokens.map(n=>`<span class="deck-chip ${selectedCharacters.has(n)?'selected':''}">${esc(n)}</span>`).join('')}</div><div class="deck-meta">✍️ ${esc(authors.join(' · '))}</div><div class="deck-expand">${open?'▲ 공략 접기':'▼ 공략 펼쳐보기'}</div></div>${open?`<div class="bulsa-guide-reveal" style="padding-left:9px;border-left:2px solid #76200f">${group.map(renderPostCard).join('')}</div>`:''}`:`<div class="card" style="cursor:pointer" onclick='toggleGuideGroup(${JSON.stringify(key)})'><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>${esc(first.title)}</strong><span class="small">공략 ${group.length}개</span></div><div class="small" style="margin-top:6px">✍️ ${esc(authors.join(' · '))} · ${open?'▲ 접기':'▼ 펼치기'}</div></div>${open?`<div class="bulsa-guide-reveal" style="padding-left:9px;border-left:2px solid #76200f">${group.map(renderPostCard).join('')}</div>`:''}`;
+   return guildWarMode?`<div class="deck-card" onclick='toggleGuideGroup(${JSON.stringify(key)})'><div class="deck-head"><span class="deck-number">${deckIndex+1}</span><div class="deck-title-wrap"><div class="deck-name">${esc(first.title)}</div></div>${deckPortraitsHtml(tokens)}<span class="deck-count">공략 ${group.length}개</span></div><div class="deck-tags" style="margin-top:9px">${tokens.map(n=>`<span class="deck-chip ${selectedCharacters.has(n)?'selected':''}">${esc(n)}</span>`).join('')}</div><div class="deck-meta">✍️ ${esc(authors.join(' · '))}</div><div class="deck-expand">${open?'▲ 공략 접기':'▼ 공략 펼쳐보기'}</div></div>${open?`<div class="bulsa-guide-reveal" style="padding-left:9px;border-left:2px solid #76200f">${group.map(renderPostCard).join('')}</div>`:''}`:`<div class="card" style="cursor:pointer" onclick='toggleGuideGroup(${JSON.stringify(key)})'><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>${esc(first.title)}</strong><span class="small">공략 ${group.length}개</span></div><div class="small" style="margin-top:6px">✍️ ${esc(authors.join(' · '))} · ${open?'▲ 접기':'▼ 펼치기'}</div></div>${open?`<div class="bulsa-guide-reveal" style="padding-left:9px;border-left:2px solid #76200f">${group.map(renderPostCard).join('')}</div>`:''}`;
  }).join('');
 }
 
