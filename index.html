@@ -320,7 +320,7 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
 .iconbtn,.mini-btn{background:linear-gradient(135deg,#202831,#131920);border:1px solid #45515e;border-radius:10px;color:#f1f3f6}
 .character-filter{background:linear-gradient(140deg,#131920,#0b1016);border:1px solid #36424e;border-radius:16px;padding:14px;margin:13px 0 16px}
 .filter-heading{font-size:15px;font-weight:900;color:#fff;margin-bottom:3px}.filter-hint{font-size:11px;color:#a9b3c0;margin-bottom:13px}
-.filter-chips{gap:8px}.filter-chip{background:linear-gradient(140deg,#1b2530,#121820);border:1px solid #425161;color:#e2e9f0;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;min-height:36px}
+.filter-chips{gap:8px}.filter-chip{background:linear-gradient(140deg,#1b2530,#121820);border:1px solid #425161;color:#e2e9f0;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:800;min-height:40px}
 .filter-chip.selected{background:linear-gradient(120deg,#ed2430,#b80a19);border-color:#ff5560;color:white;box-shadow:0 3px 12px #dd001d38}
 .deck-card{position:relative;background:linear-gradient(125deg,#171e27,#10151c);border:1px solid #384653;border-radius:15px;padding:14px;margin:10px 0;box-shadow:inset 0 1px #ffffff07;transition:background .15s,border-color .15s}
 .deck-card:active{background:#202934;border-color:#d43b45}
@@ -334,10 +334,10 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
 .deck-head .deck-count{align-self:flex-start}
 /* 영웅 얼굴 이미지: 캐릭터 필터 버튼과 덱 카드 머리에 표시 */
 .filter-chip{display:inline-flex;align-items:center;gap:6px}
-.hero-face{width:20px;height:20px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0;display:block;background:#2b3541}
+.hero-face{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0;display:block;background:#2b3541}
 .deck-portraits{display:flex;align-items:center;gap:3px;min-width:0;flex:0 1 auto;overflow:hidden;max-width:60%}
-.deck-portraits .hero-portrait{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid #51616f;flex-shrink:0;display:block;background:#2b3541}
-@media(max-width:599px){.deck-portraits .hero-portrait{width:26px;height:26px}}
+.deck-portraits .hero-portrait{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid #51616f;flex-shrink:0;display:block;background:#2b3541}
+@media(max-width:599px){.deck-portraits .hero-portrait{width:30px;height:30px}}
 /* 펼친 공략: 제목·본문 조합 줄 오른쪽 영웅 얼굴 */
 .post-title-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 10px}
 .post-title-row>.title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
@@ -348,13 +348,13 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
 .post-line>.deck-portraits{flex:0 0 auto;max-width:none;align-self:center;margin-left:auto}
 .post-line>.line-badges{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;align-self:center;margin-left:auto;min-width:0}
 .post-line>.line-badges .deck-portraits{flex:0 0 auto;max-width:none;margin:0}
-@media(max-width:599px){.post-line .deck-portraits .hero-portrait{width:24px;height:24px}}
+@media(max-width:599px){.post-line .deck-portraits .hero-portrait{width:28px;height:28px}}
 /* 펫 얼굴 (pets/*.webp) */
 .post-line>.line-badges .pet-portraits{margin-left:5px;padding-left:5px;border-left:1px solid #4d4230}
 .pet-portraits{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .pet-portraits::before{content:'펫';font-size:10px;font-weight:900;line-height:1;margin-right:2px;color:#d9b06a}
-.pet-portraits .pet-portrait{width:25px;height:25px;border-radius:7px;object-fit:cover;border:1px solid #b98b3f;flex-shrink:0;display:block;background:#2b2418}
-@media(max-width:599px){.pet-portraits .pet-portrait{width:24px;height:24px}}
+.pet-portraits .pet-portrait{width:28px;height:28px;border-radius:7px;object-fit:cover;border:1px solid #b98b3f;flex-shrink:0;display:block;background:#2b2418}
+@media(max-width:599px){.pet-portraits .pet-portrait{width:28px;height:28px}}
 /* 모바일에서는 조합 줄의 얼굴·펫을 본문 아랫줄 오른쪽으로 내려 글줄이 눌리지 않게 합니다. */
 @media(max-width:599px){
  .post-line{flex-wrap:wrap;row-gap:2px}
@@ -371,7 +371,7 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
  .bulsa-header{margin-left:-10px!important;margin-right:-10px!important}
  .card.hero{padding:15px 14px}.card.hero h2{font-size:21px}
  .tabs{gap:5px}.tab{padding:10px 10px;font-size:12px}
- .filter-chips{gap:7px}.filter-chip{padding:8px 10px;font-size:12px}
+ .filter-chips{gap:7px}.filter-chip{padding:7px 11px;font-size:12px}
  .deck-card{padding:12px}.deck-name{font-size:14px}.deck-number{flex-basis:27px;width:27px;height:27px;font-size:13px}
  .deck-count{padding:5px 7px;font-size:10px}.deck-chip{font-size:11px;padding:4px 7px}
  .header-actions .iconbtn{background:#111820d9!important;border:1px solid #52606c!important}
