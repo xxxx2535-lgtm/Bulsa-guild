@@ -510,6 +510,16 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
 #appView .bulsa-header .notify-bell.has-unread{animation:none!important;box-shadow:0 0 12px #ffbf00!important}
 @media(min-width:700px){#appView .bulsa-header .header-actions{right:12px!important;top:12px!important}#appView .bulsa-header .header-actions .iconbtn{font-size:13px!important;padding:9px 12px!important}#appView .bulsa-header .notify-bell{left:12px!important;top:12px!important;width:43px!important;height:43px!important;font-size:24px!important}}
 </style>
+<style>
+/* 🔗 공략 링크 공유 */
+.guide-link-btn.copied{border-color:#ffc83d!important;color:#ffe9b0!important;background:linear-gradient(135deg,#4a3308,#241a09)!important}
+#postList .post.guide-focus{border-color:#ffc83d!important;background:#221c11!important;box-shadow:0 0 0 3px #ffc83d55,0 0 26px #ffc83d66!important;animation:guideFocusPulse 1.25s ease-in-out 4}
+@keyframes guideFocusPulse{0%,100%{box-shadow:0 0 0 3px #ffc83d44,0 0 18px #ffc83d55}50%{box-shadow:0 0 0 5px #ffc83d88,0 0 34px #ffc83d99}}
+.guide-focus-tag{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#ffbd22,#e07600);color:#1b0c00;font-size:11px;font-weight:900;letter-spacing:.2px}
+.bulsa-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:60;max-width:calc(100vw - 36px);padding:11px 16px;border-radius:999px;background:#1d242d;border:1px solid #ffc83d80;color:#ffe9b0;font-size:13px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 12px 30px #000b;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.bulsa-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:430px){.post-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:7px}.post-actions button{flex:none!important;min-width:0!important;white-space:nowrap;padding:9px 6px;font-size:12px}.post-actions button:last-child{grid-column:1/-1}}
+</style>
 </head><body><div class="wrap">
 <section id="loginView" class="poster-login">
  <div class="poster-inner">
@@ -593,9 +603,9 @@ async function logout(){await sb.auth.signOut();member=null;showNormalLogin();sh
 function showRegister(){ $('modalBox').innerHTML=`<h2>가입 신청</h2><div class="small">닉네임과 비밀번호로 가입 신청하고 관리자 승인을 기다려주세요.</div><input id="regNick" placeholder="게임 닉네임"><input id="regPass" type="password" placeholder="비밀번호 (6자 이상)"><button class="btn" onclick="register()">가입 신청</button><div style="height:8px"></div><button class="btn secondary" onclick="closeModal()">닫기</button>`;$('modal').classList.remove('hidden')}
 async function register(){const nickname=$('regNick').value.trim(),password=$('regPass').value;if(!nickname||password.length<6)return alert('닉네임과 6자 이상 비밀번호를 입력해주세요.');if(nickname.length>30)return alert('닉네임은 30자 이하로 입력해주세요.');const email=nickEmail(nickname);const {data,error}=await sb.auth.signUp({email,password,options:{data:{nickname}}});if(error){if(String(error.message).toLowerCase().includes('already')||String(error.message).toLowerCase().includes('registered'))return alert('이미 사용 중인 닉네임입니다.');return alert('가입 실패: '+error.message)}closeModal();alert('가입 신청 완료! 관리자 승인을 기다려주세요.');await sb.auth.signOut()}
 async function loadPosts(){if($('postList'))$('postList').innerHTML='<div class="bulsa-skeleton" aria-label="공략 불러오는 중"><div class="bulsa-skeleton-card"></div><div class="bulsa-skeleton-card"></div><div class="bulsa-skeleton-card"></div></div>';const [{data,error},{data:memberRows},{data:commentRows}]=await Promise.all([sb.from('guides').select('*').order('created_at',{ascending:false}),sb.from('members').select('id,nickname'),sb.from('guide_comments').select('guide_id')]);if(error){$('postList').innerHTML=`<div class="card"><div class="small">공략 불러오기 오류: ${esc(error.message)}</div></div>`;return}const nicknameById=Object.fromEntries((memberRows||[]).map(m=>[String(m.id),m.nickname]));commentCounts={};(commentRows||[]).forEach(c=>commentCounts[String(c.guide_id)]=(commentCounts[String(c.guide_id)]||0)+1);posts=(data||[]).map(p=>({...p,author_nickname:nicknameById[String(p.author_id)]||'알 수 없음'}));
- const guideId=new URLSearchParams(location.search).get('guide');
- if(guideId){const target=posts.find(p=>String(p.id)===guideId);if(target){category=target.category||target.cat||'길드전';const k=deckGroupKey(target.title);expandedGuideGroups.add(k);}}
- renderPosts()}
+ applySharedGuide();
+ renderPosts();
+ if(pendingFocusGuideId){const id=pendingFocusGuideId;pendingFocusGuideId='';revealSharedGuide(id);}}
 function setCategory(c,el){selectedCharacters.clear();selectedAuthor="";category=c;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderPosts()}
 function normalizeGuideTitle(title){
  return String(title||'')
@@ -648,6 +658,9 @@ function deckGroupKey(title){
  return JSON.stringify(names.sort((a,b)=>a.localeCompare(b,'ko')));
 }
 const expandedGuideGroups=new Set();
+const sharedGuideId=(()=>{try{return String(new URLSearchParams(location.search).get('guide')||'')}catch(e){return ''}})();
+let sharedGuidePending=!!sharedGuideId;
+let pendingFocusGuideId='';
 function toggleGuideGroup(key){
  if(expandedGuideGroups.has(key)) expandedGuideGroups.delete(key); else expandedGuideGroups.add(key);
  renderPosts();
@@ -661,7 +674,7 @@ function statusInfo(status){
 function renderPostCard(p){
  const canEdit=member?.is_admin||String(p.author_id)===String(member?.id);
  const imgs=getImages(p),st=statusInfo(p.status);
- return `<div class="post"><span class="badge">${esc(p.category||p.cat||'공략')}</span><span class="status-badge ${st.cls}">${st.label}</span><div class="post-title-row"><div class="title">${esc(p.title)}</div>${deckPortraitsHtml(deckTokens(p.title))}</div>${p.formation?`<div class="post-formation">⚔️ 진형 · ${esc(p.formation)}</div>`:""}<div class="post-author">✍️ 작성자 · ${esc(p.author_nickname||'알 수 없음')}</div><div class="small">${new Date(p.created_at||Date.now()).toLocaleDateString('ko-KR')}</div><div class="post-body post-lines">${postBodyHtml(bulkStripMarker(p.content??p.body??''),deckTokens(p.title))}</div>${imgs.length?`<div class="image-grid">${imgs.map(u=>`<img src="${esc(u)}" loading="lazy">`).join('')}</div>`:''}<div class="post-actions"><button type="button" class="iconbtn" onclick='event.stopPropagation();copyGuideText(${JSON.stringify(String(p.id))})'>📋 전체 복사</button><button type="button" class="iconbtn" onclick='event.stopPropagation();exportGuideImage(${JSON.stringify(String(p.id))})'>🖼️ 이미지로 내보내기</button>${canEdit?`<button class="iconbtn" onclick='editById(${JSON.stringify(String(p.id))})'>수정</button><button class="iconbtn" onclick='deletePost(${JSON.stringify(String(p.id))})'>삭제</button>`:''}<button type="button" class="iconbtn" onclick='event.stopPropagation();openComments(${JSON.stringify(String(p.id))})'>💬 댓글 ${commentCounts[String(p.id)]||0}</button><button type="button" class="iconbtn" onclick='event.stopPropagation();addSameTitleById(${JSON.stringify(String(p.id))})'>➕ 추가</button></div></div>`;
+ return `<div class="post" data-guide-id="${esc(String(p.id))}"><span class="badge">${esc(p.category||p.cat||'공략')}</span><span class="status-badge ${st.cls}">${st.label}</span><div class="post-title-row"><div class="title">${esc(p.title)}</div>${deckPortraitsHtml(deckTokens(p.title))}</div>${p.formation?`<div class="post-formation">⚔️ 진형 · ${esc(p.formation)}</div>`:""}<div class="post-author">✍️ 작성자 · ${esc(p.author_nickname||'알 수 없음')}</div><div class="small">${new Date(p.created_at||Date.now()).toLocaleDateString('ko-KR')}</div><div class="post-body post-lines">${postBodyHtml(bulkStripMarker(p.content??p.body??''),deckTokens(p.title))}</div>${imgs.length?`<div class="image-grid">${imgs.map(u=>`<img src="${esc(u)}" loading="lazy">`).join('')}</div>`:''}<div class="post-actions"><button type="button" class="iconbtn" onclick='event.stopPropagation();copyGuideText(${JSON.stringify(String(p.id))})'>📋 전체 복사</button><button type="button" class="iconbtn guide-link-btn" onclick='event.stopPropagation();copyGuideLink(${JSON.stringify(String(p.id))},this)'>🔗 링크</button><button type="button" class="iconbtn" onclick='event.stopPropagation();exportGuideImage(${JSON.stringify(String(p.id))})'>🖼️ 이미지로 내보내기</button>${canEdit?`<button class="iconbtn" onclick='editById(${JSON.stringify(String(p.id))})'>수정</button><button class="iconbtn" onclick='deletePost(${JSON.stringify(String(p.id))})'>삭제</button>`:''}<button type="button" class="iconbtn" onclick='event.stopPropagation();openComments(${JSON.stringify(String(p.id))})'>💬 댓글 ${commentCounts[String(p.id)]||0}</button><button type="button" class="iconbtn" onclick='event.stopPropagation();addSameTitleById(${JSON.stringify(String(p.id))})'>➕ 추가</button></div></div>`;
 }
 function copyGuideText(id){
  const p=posts.find(x=>String(x.id)===String(id));if(!p)return;
@@ -669,6 +682,52 @@ function copyGuideText(id){
  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(()=>alert('공략 전체를 복사했어요!')).catch(()=>fallbackCopy(txt));}else fallbackCopy(txt);
 }
 function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('공략 전체를 복사했어요!')}catch(e){alert('복사할 수 없습니다.')}ta.remove()}
+// 🔗 공략 하나만 콕 집어 공유하는 링크 (?guide=<공략 id>)
+function guideShareUrl(id){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('guide',String(id));return u.href;}
+function fallbackCopySilent(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let done=false;try{done=document.execCommand('copy')}catch(e){done=false}ta.remove();return done;}
+function copyGuideLink(id,btn){
+ const url=guideShareUrl(id);
+ const ok=()=>{showToast('🔗 공략 링크를 복사했어요');if(!btn)return;if(!btn.dataset.label)btn.dataset.label=btn.textContent;btn.textContent='✅ 복사됨';btn.classList.add('copied');clearTimeout(btn._labelTimer);btn._labelTimer=setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('copied')},1900);};
+ const nope=()=>showToast('복사하지 못했어요. 주소창의 주소를 길게 눌러 복사해 주세요.');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok).catch(()=>{fallbackCopySilent(url)?ok():nope()})}
+ else if(fallbackCopySilent(url))ok();else nope();
+}
+function showToast(msg){
+ let el=document.getElementById('bulsaToast');
+ if(!el){el=document.createElement('div');el.id='bulsaToast';el.className='bulsa-toast';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.textContent=msg;el.classList.add('show');clearTimeout(el._hideTimer);el._hideTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+let focusedGuideId='';
+let guideFocusTimer=null;
+function applySharedGuide(){
+ if(!sharedGuidePending||!sharedGuideId)return;
+ sharedGuidePending=false;
+ const target=posts.find(p=>String(p.id)===String(sharedGuideId));
+ if(!target)return; // 없는 공략 id면 기본 화면 그대로
+ const cat=target.category||target.cat||'전체';
+ selectedCharacters.clear();selectedAuthor='';
+ const s=document.getElementById('searchInput');if(s)s.value='';
+ category=cat;
+ document.querySelectorAll('#appView .tabs .tab').forEach(x=>{const m=(x.getAttribute('onclick')||'').match(/setCategory\('([^']+)'/);x.classList.toggle('active',!!m&&m[1]===cat)});
+ expandedGuideGroups.add(deckGroupKey(target.title));
+ pendingFocusGuideId=String(target.id);
+}
+function markGuideFocus(){
+ if(!focusedGuideId)return;
+ const card=[...document.querySelectorAll('#postList .post')].find(el=>el.dataset.guideId===String(focusedGuideId));
+ if(!card)return;
+ card.classList.add('guide-focus');
+ if(!card.querySelector('.guide-focus-tag')){const tag=document.createElement('div');tag.className='guide-focus-tag';tag.textContent='🔗 공유 링크로 열린 공략';card.insertBefore(tag,card.firstChild)}
+}
+function revealSharedGuide(id){
+ focusedGuideId=String(id);markGuideFocus();
+ const card=[...document.querySelectorAll('#postList .post')].find(el=>el.dataset.guideId===String(id));
+ if(!card)return;
+ try{card.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){card.scrollIntoView()}
+ showToast('🔗 공유받은 공략을 열었어요.');
+ clearTimeout(guideFocusTimer);
+ guideFocusTimer=setTimeout(()=>{focusedGuideId='';document.querySelectorAll('#postList .post.guide-focus').forEach(el=>{el.classList.remove('guide-focus');const t=el.querySelector('.guide-focus-tag');if(t)t.remove()})},7000);
+}
 async function exportGuideImage(id){
  const p=posts.find(x=>String(x.id)===String(id));if(!p)return;
  const W=1080,pad=72,inner=W-pad*2;
@@ -965,6 +1024,7 @@ function renderPosts(){
    const tokens=deckTokens(first.title);
    return guildWarMode?`<div class="deck-card" onclick='toggleGuideGroup(${JSON.stringify(key)})'><div class="deck-head"><span class="deck-number">${deckIndex+1}</span><div class="deck-title-wrap"><div class="deck-name">${esc(first.title)}</div></div>${deckPortraitsHtml(tokens)}<span class="deck-count">공략 ${group.length}개</span></div><div class="deck-tags" style="margin-top:9px">${tokens.map(n=>`<span class="deck-chip ${selectedCharacters.has(n)?'selected':''}">${esc(n)}</span>`).join('')}</div><div class="deck-meta">✍️ ${esc(authors.join(' · '))}</div><div class="deck-expand">${open?'▲ 공략 접기':'▼ 공략 펼쳐보기'}</div></div>${open?`<div class="bulsa-guide-reveal" style="padding-left:9px;border-left:2px solid #76200f">${group.map(renderPostCard).join('')}</div>`:''}`:`<div class="card" style="cursor:pointer" onclick='toggleGuideGroup(${JSON.stringify(key)})'><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>${esc(first.title)}</strong><span class="small">공략 ${group.length}개</span></div><div class="small" style="margin-top:6px">✍️ ${esc(authors.join(' · '))} · ${open?'▲ 접기':'▼ 펼치기'}</div></div>${open?`<div class="bulsa-guide-reveal" style="padding-left:9px;border-left:2px solid #76200f">${group.map(renderPostCard).join('')}</div>`:''}`;
  }).join('');
+ markGuideFocus();
 }
 
 async function loadSiteData(){
