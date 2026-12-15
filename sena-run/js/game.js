@@ -590,7 +590,7 @@
       var pt = pits[j];
       var psx = pt.x - S.runX;
       if (psx > S.W + 40 || psx + pt.w < -40) continue;
-      if (box.x + box.w > psx + 8 && box.x < psx + pt.w - 8 && P.y > -8 && P.vy > -60) {
+      if (P.x > psx + 14 && P.x < psx + pt.w - 14 && P.y >= -2 && P.vy >= 0) {
         die('발밑의 구멍으로 떨어졌습니다', true);
         return;
       }
