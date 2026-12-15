@@ -575,13 +575,13 @@
     return { x: P.x - w / 2, y: S.ground + P.y - h, w: w, h: h };
   }
 
-  function obstacleBox(o) {
+  function obstacleBox(o, sx) {
     if (o.type === 'puki') {
       var h = 44 * (o.sc || 1);
-      return { x: o.x - o.w / 2, y: S.ground - h, w: o.w * 0.9, h: h };
+      return { x: sx - o.w / 2, y: S.ground - h, w: o.w * 0.9, h: h };
     }
-    // happy: 삼지창 끝이 지면 위 40 → 슬라이드(높이 34)로 통과
-    return { x: o.x - 22, y: S.ground - 136, w: 44, h: 90 };
+    // happy: 삼지창 끝이 지면 위 46 → 슬라이드(높이 34)로 통과
+    return { x: sx - 22, y: S.ground - 136, w: 44, h: 90 };
   }
 
   function collide(dt) {
@@ -600,7 +600,7 @@
       if (o.dead) continue;
       var sx = o.x - S.runX;
       if (sx > S.W + 90 || sx < -90) continue;
-      var b = obstacleBox(o);
+      var b = obstacleBox(o, sx);
       if (box.x < b.x + b.w && box.x + box.w > b.x && box.y < b.y + b.h && box.y + box.h > b.y) {
         if (P.feverT > 0 || P.dashT > 0) {
           popObstacle(o, sx);
