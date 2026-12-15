@@ -118,10 +118,10 @@ var ART = (function () {
 
   var PETS = [
     { id: 'none', name: '없음', file: '', perk: '' },
-    { id: 'irin', name: '이린', file: 'assets/px/pet_irin.png', perk: '자석 지속 +25%' },
-    { id: 'lu', name: '루', file: 'assets/px/pet_lu.png', perk: '젤리 점수 +10%' },
+    { id: 'irin', name: '이린', file: 'assets/px/pet_irin.png', perk: '자석 +25%' },
+    { id: 'lu', name: '루', file: 'assets/px/pet_lu.png', perk: '젤리 +10%' },
     { id: 'pike', name: '파이크', file: 'assets/px/pet_pike.png', perk: '속도 +4%' },
-    { id: 'yeonji', name: '연지', file: 'assets/px/pet_yeonji.png', perk: '물약 등장 ↑' }
+    { id: 'yeonji', name: '연지', file: 'assets/px/pet_yeonji.png', perk: '물약 등장↑' }
   ];
 
   var glowCache = {};

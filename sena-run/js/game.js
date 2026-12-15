@@ -436,7 +436,8 @@
       var inner = p.file ? '<img src="' + p.file + '" alt="' + p.name + '">'
         : '<img alt="없음" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2296%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%232a2145%22/%3E%3Ctext x=%2248%22 y=%2260%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23847aa8%22%3E%C3%97%3C/text%3E%3C/svg%3E">';
       return '<button class="pet' + (p.id === S.pet ? ' sel' : '') + '" data-pet="' + p.id + '">' +
-        inner + '<span>' + (p.id === 'none' ? '선택 안 함' : p.name) + '</span></button>';
+        inner + '<span>' + (p.id === 'none' ? '선택 안 함' : p.name) + '</span>' +
+        '<small>' + (p.perk || '효과 없음') + '</small></button>';
     }).join('');
     Array.prototype.forEach.call(row.querySelectorAll('.pet'), function (el) {
       el.addEventListener('click', function () {
