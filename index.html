@@ -530,6 +530,120 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
 .bulsa-toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:430px){.post-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:7px}.post-actions button{flex:none!important;min-width:0!important;white-space:nowrap;padding:9px 6px;font-size:12px}.post-actions button:last-child{grid-column:1/-1}}
 </style>
+<style>
+/* 🥊 일반결투장 · 🏆 총력전 (PVP 탭 · 진형 배치 · 등급별 팀 편성) */
+.pvp-toolbar{background:linear-gradient(145deg,#171d26,#0d1218);border:1px solid #3a4757;border-radius:15px;padding:12px;margin:2px 0 12px}
+.pvp-add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 11px;padding:12px 14px;font-size:14px;font-weight:900}
+.pvp-filter-label{font-size:11.5px;font-weight:800;color:#c8d2de;margin:0 0 7px}
+.pvp-filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pvp-pill{border:1px solid #42505f;background:#202a35;color:#d6dee7;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;min-height:34px}
+.pvp-pill.selected{background:linear-gradient(120deg,#df2130,#a70817);border-color:#ff5964;color:#fff;box-shadow:0 3px 12px #dd001d38}
+.pvp-grade-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pvp-grade-tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #42505f;background:linear-gradient(160deg,#1c2631,#111821);color:#cfd8e2;border-radius:11px;padding:9px 4px;cursor:pointer;font-weight:800}
+.pvp-grade-tab b{font-size:13.5px;font-weight:900}
+.pvp-grade-tab small{font-size:10.5px;color:#98a6b5;font-weight:700}
+.pvp-grade-tab.selected{background:linear-gradient(130deg,#e3222f,#a80b19);border-color:#ff5660;color:#fff;box-shadow:0 3px 14px #e0002745}
+.pvp-grade-tab.selected small{color:#ffe0dd}
+.pvp-card{display:flex;flex-direction:column;gap:10px;margin:11px 0 2px}
+.pvp-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pvp-form-badge{display:inline-flex;align-items:center;gap:5px;background:#1b2634;border:1px solid #47607d;color:#dbe9fb;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:850;white-space:nowrap}
+.pvp-form-badge small{font-size:10px;color:#96b1ce;font-weight:700}
+.pvp-badge-dot{display:inline-block;width:6px;height:6px;border-radius:50%}
+.pvp-badge-dot.back{background:#5b9cff}
+.pvp-badge-dot.front{background:#ff665c}
+.pvp-board{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:8px;align-items:stretch;background:#0c1118;border:1px solid #2f3c4b;border-radius:13px;padding:8px 9px}
+.pvp-side{min-width:0;border-radius:10px;padding:7px 6px 8px;display:flex;flex-direction:column;gap:6px}
+.pvp-side.back{border:1px solid #3866a8;background:linear-gradient(160deg,rgba(40,84,150,.30),rgba(15,27,46,.45))}
+.pvp-side.front{border:1px solid #a63f3a;background:linear-gradient(160deg,rgba(150,46,40,.30),rgba(46,17,15,.45))}
+.pvp-side-head{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10.5px;font-weight:900;letter-spacing:.2px}
+.pvp-side.back .pvp-side-head{color:#9cc5ff}
+.pvp-side.front .pvp-side-head{color:#ffb0a8}
+.pvp-side-head b{font-size:10px;background:rgba(255,255,255,.09);border-radius:999px;padding:1px 6px;font-weight:800}
+.pvp-board-divider{border-left:1.5px dashed #4a5768;margin:4px 0}
+.pvp-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:1;align-content:start}
+.pvp-tiles.pvp-count-1{grid-template-columns:minmax(0,1fr)}
+.pvp-tile{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:9px;padding:6px 3px 4px}
+.pvp-tile.empty{border-style:dashed;background:transparent;opacity:.62}
+.pvp-tile-face{width:34px;height:34px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#2a3644;border:1.5px solid #5d7288;flex-shrink:0}
+.pvp-tile-face img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.pvp-tile.empty .pvp-tile-face{background:transparent;border-style:dashed;color:#8090a2;font-size:14px}
+.pvp-tile-name{font-size:10px;line-height:1.18;font-weight:800;text-align:center;color:#eef2f7;overflow-wrap:anywhere;word-break:keep-all;max-width:100%}
+.pvp-side.back .pvp-tile-face{border-color:#5689cd}
+.pvp-side.front .pvp-tile-face{border-color:#c55a52}
+.pvp-extras{display:flex;flex-direction:column;gap:5px}
+.pvp-extra{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.5;color:#e3e9f0}
+.pvp-extra-label{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#ffd08b;background:rgba(255,180,60,.10);border:1px solid rgba(255,190,90,.26);border-radius:6px;padding:1px 6px;margin-top:1px;white-space:nowrap}
+.pvp-extra-text{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pvp-pet-img{width:22px;height:22px;border-radius:6px;object-fit:cover;border:1px solid #b98b3f;background:#2b2418;flex-shrink:0}
+.pvp-dup-warn{background:#3a1c0c;border:1px solid #b1651f;color:#ffd08a;border-radius:9px;padding:7px 9px;font-size:11.5px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;margin:6px 0 0}
+.pvp-tw-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pvp-tw-badge{display:inline-block;background:linear-gradient(120deg,#8b1f28,#4a1219);border:1px solid #c44a50;color:#ffe0d6;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900}
+.pvp-team{background:#111821;border:1px solid #34414f;border-radius:12px;padding:9px 9px 10px;display:flex;flex-direction:column;gap:8px}
+.pvp-team-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.pvp-team-no{display:inline-flex;align-items:center;justify-content:center;background:#2b3a4b;border:1px solid #4a607a;color:#fff;border-radius:7px;padding:3px 8px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.pvp-team-label{font-size:12.5px;font-weight:900;color:#f3f6f9;overflow-wrap:anywhere}
+/* 작성/수정 모달 (PVP 전용) */
+.pvp-label{display:block;font-size:11.5px;font-weight:800;color:#c7d2de;margin:8px 0 -2px}
+.pvp-editor-box{background:#0f151d;border:1px solid #34414f;border-radius:13px;padding:10px;margin:8px 0}
+.pvp-editor-title{font-size:13px;font-weight:900;color:#f4f7fa;margin-bottom:8px}
+.pvp-editor-title small{font-size:10.5px;color:#98a7b7;font-weight:700;margin-left:4px}
+.pvp-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pvp-form-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(155deg,#1c2632,#121922);border:1px solid #3e4c5c;color:#dce5ee;border-radius:11px;padding:8px 5px;cursor:pointer;min-height:76px}
+.pvp-form-btn b{font-size:12.5px;font-weight:900}
+.pvp-form-btn small{font-size:10px;color:#93a3b4;font-weight:700}
+.pvp-form-btn.selected{background:linear-gradient(140deg,#5a1d25,#2a1218);border-color:#ee5560;color:#fff;box-shadow:0 0 0 1px #ee556055,0 4px 14px #c0102033}
+.pvp-form-btn.selected small{color:#ffc8c4}
+.pvp-mini{display:inline-flex;align-items:center;gap:3px;height:22px}
+.pvp-mini-col{display:flex;flex-direction:column;gap:2px}
+.pvp-mini-dot{display:block;width:7px;height:7px;border-radius:2px}
+.pvp-mini-col.back .pvp-mini-dot{background:#6aa7ff}
+.pvp-mini-col.front .pvp-mini-dot{background:#ff7066}
+.pvp-mini-div{width:1px;height:16px;background:#5a6676;margin:0 1px}
+.pvp-edit-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+.pvp-edit-panel{border-radius:10px;padding:6px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pvp-edit-panel.back{border:1px solid #3866a8;background:rgba(38,78,138,.18)}
+.pvp-edit-panel.front{border:1px solid #a63f3a;background:rgba(138,42,37,.18)}
+.pvp-panel-head{font-size:10.5px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.pvp-edit-panel.back .pvp-panel-head{color:#9cc5ff}
+.pvp-edit-panel.front .pvp-panel-head{color:#ffb0a8}
+.pvp-panel-head .pvp-panel-count{background:rgba(255,255,255,.09);border-radius:999px;padding:1px 6px;font-size:10px;color:#e8eef5}
+.pvp-edit-slots{display:flex;flex-direction:column;gap:5px}
+.pvp-slot-btn{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;padding:4px 6px;border-radius:9px;border:1px dashed #4d5d70;background:rgba(10,16,24,.5);color:#aab8c8;cursor:pointer;text-align:left}
+.pvp-slot-btn.filled{border-style:solid;border-color:#5a6d82;background:rgba(255,255,255,.055);color:#f0f4f8}
+.pvp-slot-plus{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1f2b38;border:1px solid #465a6f;color:#bcd0e4;font-size:15px;font-weight:900;flex-shrink:0}
+.pvp-face{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid #617a94;flex-shrink:0;display:block;background:#2a3644}
+.empty-face{display:flex;align-items:center;justify-content:center;font-size:12px;color:#9db0c4}
+.pvp-slot-name{font-size:11px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;min-width:0}
+.pvp-memo{min-height:64px!important;font-size:12.5px}
+#pvpDupBox{margin:0}
+.pvp-team-edit{background:#131b25;border:1px solid #3b4a5b;border-radius:13px;padding:10px;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+.pvp-team-edit-head{display:flex;align-items:center;gap:7px}
+.pvp-team-edit-head .pvp-team-label-input{margin:0!important;height:38px;font-size:12.5px;flex:1;min-width:0}
+.pvp-grade-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.pvp-grade-btn{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid #3e4c5c;background:#18222d;color:#cfdae5;border-radius:9px;padding:7px 2px;cursor:pointer}
+.pvp-grade-btn b{font-size:12.5px;font-weight:900}
+.pvp-grade-btn small{font-size:10px;color:#93a3b4;font-weight:700}
+.pvp-grade-btn.selected{background:linear-gradient(130deg,#e3222f,#a80b19);border-color:#ff5660;color:#fff}
+.pvp-grade-btn.selected small{color:#ffe0dd}
+.pvp-team-edit .pvp-form-btn{min-height:68px;padding:6px 4px}
+.pvp-picker-tools{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;margin:8px 0 10px}
+.pvp-picker-tools input{margin:0!important;height:40px;font-size:12.5px}
+.pvp-picker-tools .mini-btn{height:40px;padding:0 10px;white-space:nowrap}
+.hero-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hero-pick-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:#18212b;border:1px solid #3b4a5b;border-radius:10px;padding:7px 3px 5px;color:#e6edf4;cursor:pointer;min-width:0}
+.hero-pick-btn img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1.5px solid #5b7086;background:#2a3644;display:block}
+.hero-pick-btn span{font-size:10px;line-height:1.2;font-weight:800;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.hero-pick-btn.selected{border-color:#ffd06e;background:#3a2c14;box-shadow:0 0 0 1px #ffd06e55}
+@media(max-width:430px){
+ .pvp-board{gap:6px;padding:7px 7px}
+ .pvp-side{padding:6px 5px 7px}
+ .pvp-tile-face{width:30px;height:30px}
+ .pvp-tile-name{font-size:9.5px}
+ .pvp-form-btn b{font-size:12px}
+ .hero-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .hero-pick-btn img{width:38px;height:38px}
+}
+</style>
 </head><body><div class="wrap">
 <section id="loginView" class="poster-login">
  <div class="poster-inner">
@@ -559,7 +673,7 @@ body{background:#080a0e;color:#f7f8fb;line-height:1.52}
     <button class="iconbtn" onclick="logout()">로그아웃</button>
   </div>
 </div>
-<div class="app-columns"><main class="app-main"><div class="searchbox"><span class="searchicon">🔎</span><input id="searchInput" placeholder="제목 검색 (단어 일부만 입력해도 됩니다)" oninput="renderPosts()"></div><div class="tabs"><button class="tab active" onclick="setCategory('홈',this)">🏠 홈</button><button class="tab" onclick="setCategory('전체',this)">전체</button><button class="tab" onclick="setCategory('길드전',this)">⚔️ 길드전</button><button class="tab" onclick="setCategory('공성전',this)">🏰 공성전</button><button class="tab" onclick="setCategory('파괴신',this)">💀 파괴신</button></div><a class="sena-run-cta" href="./sena-run/" aria-label="세나런 입장하기"><span class="src-icon">🏃</span><span class="src-body"><b>세나런 입장하기</b><small>불사 길드 랭킹 · 도트 러닝</small></span><span class="src-go">❯</span></a><div class="card hero"><h2 id="welcome">불사 공략실</h2><div id="categoryDescText" class="small">승인된 길드원은 누구나 공략을 작성할 수 있습니다.</div><button id="editCategoryDescBtn" class="mini-btn hidden" style="margin-top:10px" onclick="editCategoryDescription()">✏️ 안내 문구 수정</button></div><div id="postList"></div><div id="writeArea"><button class="btn" onclick="openPostEditor(null,{category:category})">✍️ 공략 작성</button><div id="adminBtn" class="hidden" style="height:8px"></div><button id="adminButton" class="btn gold hidden" onclick="openAdmin()">🔐 관리자 페이지</button></div><div class="footer">불사 길드</div></main><aside class="desktop-sidebar" aria-label="공략 요약"><div class="side-panel"><h3>🔥 최근 공략</h3><div id="sideRecent" class="side-items"></div></div><div class="side-panel"><h3>🏆 공략 많은 덱</h3><div id="sidePopular" class="side-items"></div></div><div class="side-panel"><h3>💡 이용 안내</h3><p>길드전에서는 캐릭터 버튼을 여러 개 선택해 원하는 덱을 찾을 수 있어요.</p><p>공략 제목은 캐릭터 이름을 띄어 쓰고, 설명은 괄호 안에 적어 주세요. 괄호 안은 검색·캐릭터 필터에서 제외됩니다.</p></div></aside></div></section>
+<div class="app-columns"><main class="app-main"><div class="searchbox"><span class="searchicon">🔎</span><input id="searchInput" placeholder="제목 검색 (단어 일부만 입력해도 됩니다)" oninput="renderPosts()"></div><div class="tabs"><button class="tab active" onclick="setCategory('홈',this)">🏠 홈</button><button class="tab" onclick="setCategory('전체',this)">전체</button><button class="tab" onclick="setCategory('길드전',this)">⚔️ 길드전</button><button class="tab" onclick="setCategory('일반결투장',this)">🥊 일반결투장</button><button class="tab" onclick="setCategory('총력전',this)">🏆 총력전</button><button class="tab" onclick="setCategory('공성전',this)">🏰 공성전</button><button class="tab" onclick="setCategory('파괴신',this)">💀 파괴신</button></div><a class="sena-run-cta" href="./sena-run/" aria-label="세나런 입장하기"><span class="src-icon">🏃</span><span class="src-body"><b>세나런 입장하기</b><small>불사 길드 랭킹 · 도트 러닝</small></span><span class="src-go">❯</span></a><div class="card hero"><h2 id="welcome">불사 공략실</h2><div id="categoryDescText" class="small">승인된 길드원은 누구나 공략을 작성할 수 있습니다.</div><button id="editCategoryDescBtn" class="mini-btn hidden" style="margin-top:10px" onclick="editCategoryDescription()">✏️ 안내 문구 수정</button></div><div id="postList"></div><div id="writeArea"><button class="btn" onclick="openPostEditor(null,{category:category})">✍️ 공략 작성</button><div id="adminBtn" class="hidden" style="height:8px"></div><button id="adminButton" class="btn gold hidden" onclick="openAdmin()">🔐 관리자 페이지</button></div><div class="footer">불사 길드</div></main><aside class="desktop-sidebar" aria-label="공략 요약"><div class="side-panel"><h3>🔥 최근 공략</h3><div id="sideRecent" class="side-items"></div></div><div class="side-panel"><h3>🏆 공략 많은 덱</h3><div id="sidePopular" class="side-items"></div></div><div class="side-panel"><h3>💡 이용 안내</h3><p>길드전에서는 캐릭터 버튼을 여러 개 선택해 원하는 덱을 찾을 수 있어요.</p><p>공략 제목은 캐릭터 이름을 띄어 쓰고, 설명은 괄호 안에 적어 주세요. 괄호 안은 검색·캐릭터 필터에서 제외됩니다.</p></div></aside></div></section>
 <section id="adminView" class="hidden"><div class="topbar"><div><b>🔐 관리자 페이지</b><div class="small">가입 승인 · 추방 · 공략 관리</div></div><button class="iconbtn" onclick="backApp()">돌아가기</button></div><div class="card"><h2>가입 신청 / 길드원 관리 <span id="memberCount" style="color:#ffc83d"></span></h2><div id="members"></div></div><div class="card"><h2>📥 공략 일괄 등록</h2><p class="small">시트 재가져오기 시 신규만 추가하고, 연동된 공략의 수정 사항만 업데이트합니다. 변경 없는 공략은 중복 등록하지 않습니다. 실제 저장 전 확인합니다.</p><button class="btn" onclick="openBulkImporter()">공략 가져오기 · 미리보기</button><div style="height:8px"></div><button class="btn secondary" onclick="rollbackBulkImport()">↩️ 일괄 등록한 신규 공략 삭제 (이 브라우저 기록)</button></div><div class="card"><h2>공략 관리</h2><div id="adminPosts"></div></div></section>
 </div><div id="modal" class="modal hidden"><div class="modalbox" id="modalBox"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -575,6 +689,8 @@ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
   }
 });
 let member=null,posts=[],category='홈',battleMembers=[],noticeRow=null,commentCounts={},myNotifications=[];
+const PVP_CATS=['일반결투장','총력전'];
+let totalWarGrade='일반',pvpFormationFilter='전체',pvpEditor=null;
 const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
 function show(id){['loginView','appView','adminView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
 function nickEmail(n){return encodeURIComponent(n.trim().toLowerCase())+'@bulsa-guild.local'}
@@ -684,11 +800,16 @@ function statusInfo(status){
 function renderPostCard(p){
  const canEdit=member?.is_admin||String(p.author_id)===String(member?.id);
  const imgs=getImages(p),st=statusInfo(p.status);
- return `<div class="post" data-guide-id="${esc(String(p.id))}"><span class="badge">${esc(p.category||p.cat||'공략')}</span><span class="status-badge ${st.cls}">${st.label}</span><div class="post-title-row"><div class="title">${esc(p.title)}</div>${deckPortraitsHtml(deckTokens(p.title))}</div>${p.formation?`<div class="post-formation">⚔️ 진형 · ${esc(p.formation)}</div>`:""}<div class="post-author">✍️ 작성자 · ${esc(p.author_nickname||'알 수 없음')}</div><div class="small">${new Date(p.created_at||Date.now()).toLocaleDateString('ko-KR')}</div><div class="post-body post-lines">${postBodyHtml(bulkStripMarker(p.content??p.body??''),deckTokens(p.title))}</div>${imgs.length?`<div class="image-grid">${imgs.map(u=>`<img src="${esc(u)}" loading="lazy">`).join('')}</div>`:''}<div class="post-actions"><button type="button" class="iconbtn" onclick='event.stopPropagation();copyGuideText(${JSON.stringify(String(p.id))})'>📋 전체 복사</button><button type="button" class="iconbtn guide-link-btn" onclick='event.stopPropagation();copyGuideLink(${JSON.stringify(String(p.id))},this)'>🔗 링크</button><button type="button" class="iconbtn" onclick='event.stopPropagation();exportGuideImage(${JSON.stringify(String(p.id))})'>🖼️ 이미지로 내보내기</button>${canEdit?`<button class="iconbtn" onclick='editById(${JSON.stringify(String(p.id))})'>수정</button><button class="iconbtn" onclick='deletePost(${JSON.stringify(String(p.id))})'>삭제</button>`:''}<button type="button" class="iconbtn" onclick='event.stopPropagation();openComments(${JSON.stringify(String(p.id))})'>💬 댓글 ${commentCounts[String(p.id)]||0}</button><button type="button" class="iconbtn" onclick='event.stopPropagation();addSameTitleById(${JSON.stringify(String(p.id))})'>➕ 추가</button></div></div>`;
+ const rawContent=p.content??p.body??'';
+ const pvp=parsePvpData(rawContent);
+ const bodyText=stripGuideMarkers(rawContent);
+ const showBody=bodyText&&(!pvp||bodyText!==pvpSummaryText(pvp));
+ return `<div class="post" data-guide-id="${esc(String(p.id))}"><span class="badge">${esc(p.category||p.cat||'공략')}</span><span class="status-badge ${st.cls}">${st.label}</span><div class="post-title-row"><div class="title">${esc(p.title)}</div>${deckPortraitsHtml(deckTokens(p.title))}</div>${!pvp&&p.formation?`<div class="post-formation">⚔️ 진형 · ${esc(p.formation)}</div>`:""}<div class="post-author">✍️ 작성자 · ${esc(p.author_nickname||'알 수 없음')}</div><div class="small">${new Date(p.created_at||Date.now()).toLocaleDateString('ko-KR')}</div>${pvp?pvpCardHtml(pvp):''}${showBody?`<div class="post-body post-lines">${postBodyHtml(bodyText,deckTokens(p.title))}</div>`:''}${imgs.length?`<div class="image-grid">${imgs.map(u=>`<img src="${esc(u)}" loading="lazy">`).join('')}</div>`:''}<div class="post-actions"><button type="button" class="iconbtn" onclick='event.stopPropagation();copyGuideText(${JSON.stringify(String(p.id))})'>📋 전체 복사</button><button type="button" class="iconbtn guide-link-btn" onclick='event.stopPropagation();copyGuideLink(${JSON.stringify(String(p.id))},this)'>🔗 링크</button><button type="button" class="iconbtn" onclick='event.stopPropagation();exportGuideImage(${JSON.stringify(String(p.id))})'>🖼️ 이미지로 내보내기</button>${canEdit?`<button class="iconbtn" onclick='editById(${JSON.stringify(String(p.id))})'>수정</button><button class="iconbtn" onclick='deletePost(${JSON.stringify(String(p.id))})'>삭제</button>`:''}<button type="button" class="iconbtn" onclick='event.stopPropagation();openComments(${JSON.stringify(String(p.id))})'>💬 댓글 ${commentCounts[String(p.id)]||0}</button><button type="button" class="iconbtn" onclick='event.stopPropagation();addSameTitleById(${JSON.stringify(String(p.id))})'>➕ 추가</button></div></div>`;
 }
+
 function copyGuideText(id){
  const p=posts.find(x=>String(x.id)===String(id));if(!p)return;
- const txt=[`[불사 공략실]`,`제목: ${p.title||''}`,`진형: ${p.formation||'미입력'}`,`작성자: ${p.author_nickname||'알 수 없음'}`,`상태: ${p.status||'검증완료'}`,'',bulkStripMarker(p.content??p.body??''),...getImages(p).map((u,i)=>`첨부 이미지 ${i+1}: ${u}`)].join('\n');
+ const txt=[`[불사 공략실]`,`제목: ${p.title||''}`,`진형: ${p.formation||'미입력'}`,`작성자: ${p.author_nickname||'알 수 없음'}`,`상태: ${p.status||'검증완료'}`,'',stripGuideMarkers(p.content??p.body??''),...getImages(p).map((u,i)=>`첨부 이미지 ${i+1}: ${u}`)].join('\n');
  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(()=>alert('공략 전체를 복사했어요!')).catch(()=>fallbackCopy(txt));}else fallbackCopy(txt);
 }
 function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('공략 전체를 복사했어요!')}catch(e){alert('복사할 수 없습니다.')}ta.remove()}
@@ -718,6 +839,8 @@ function applySharedGuide(){
  selectedCharacters.clear();selectedAuthor='';
  const s=document.getElementById('searchInput');if(s)s.value='';
  category=cat;
+ if(cat==='총력전'){const d=parsePvpData(target.content??target.body??'');if(d&&d.grade)totalWarGrade=d.grade;}
+ if(cat==='일반결투장')pvpFormationFilter='전체';
  document.querySelectorAll('#appView .tabs .tab').forEach(x=>{const m=(x.getAttribute('onclick')||'').match(/setCategory\('([^']+)'/);x.classList.toggle('active',!!m&&m[1]===cat)});
  expandedGuideGroups.add(deckGroupKey(target.title));
  pendingFocusGuideId=String(target.id);
@@ -762,7 +885,7 @@ async function exportGuideImage(id){
  addText(`⚔ 진형  ${p.formation||'미입력'}`,30,'#ffcc8b','700',1.5,12);
  addText(`작성자  ${p.author_nickname||'알 수 없음'}    ·    ${statusInfo(p.status).label}`,25,'#b8b8b8','500',1.5,32);
  addText('공략 내용',29,'#ff9b8d','800',1.5,15);
- addText(bulkStripMarker(p.content??p.body??''),30,'#eeeeee','400',1.65,35);
+ addText(stripGuideMarkers(p.content??p.body??''),30,'#eeeeee','400',1.65,35);
  const urls=getImages(p);
  const imgs=[];
  for(const url of urls){
@@ -995,7 +1118,9 @@ function clearCharacters(){selectedCharacters.clear();renderPosts();}
 function renderDesktopSidebar(){
  const recent=document.getElementById('sideRecent'),popular=document.getElementById('sidePopular');
  if(!recent||!popular)return;
- const relevant=posts.filter(p=>category==='홈'||category==='전체'||(p.category||p.cat)===category);
+ let relevant=posts.filter(p=>category==='홈'||category==='전체'||(p.category||p.cat)===category);
+ if(category==='총력전')relevant=relevant.filter(p=>{const d=parsePvpData(p.content??p.body??'');return !!d&&d.grade===totalWarGrade;});
+ if(category==='일반결투장'&&pvpFormationFilter!=='전체')relevant=relevant.filter(p=>{const d=parsePvpData(p.content??p.body??'');return !!d&&d.formation===pvpFormationFilter;});
  recent.innerHTML=relevant.slice(0,5).map(p=>`<div class="side-item"><div class="side-item-title">${esc(p.title||'제목 없음')}</div><div class="side-item-sub">${esc(p.author_nickname||'알 수 없음')} · ${esc(p.category||p.cat||'공략')}</div></div>`).join('')||'<p>등록된 공략이 없습니다.</p>';
  const grouped=new Map();
  relevant.forEach(p=>{const k=deckGroupKey(p.title);if(!grouped.has(k))grouped.set(k,{title:p.title,count:0});grouped.get(k).count++});
@@ -1010,6 +1135,8 @@ function renderPosts(){
  const terms=q.split(/\s+/).map(normalizeGuideTitle).filter(Boolean);
  const categoryPosts=posts.filter(p=>category==='전체'||(p.category||p.cat)===category);
  const guildWarMode=category==='길드전';
+ const pvpMode=PVP_CATS.includes(category);
+ const totalWarMode=category==='총력전';
  const allAuthors=[...new Set(categoryPosts.map(p=>String(p.author_nickname||"알 수 없음").trim()))].sort((a,b)=>a.localeCompare(b,"ko"));
  if(selectedAuthor&&!allAuthors.includes(selectedAuthor))selectedAuthor="";
  const allCharacters=guildWarMode?[...new Map(categoryPosts.flatMap(p=>deckTokens(p.title)).map(x=>[x.toLocaleLowerCase('ko-KR'),x])).values()].sort((a,b)=>a.localeCompare(b,'ko')):[];
@@ -1017,7 +1144,16 @@ function renderPosts(){
  for(const name of selectedCharacters){if(!allCharacters.some(x=>x.toLocaleLowerCase('ko-KR')===name.toLocaleLowerCase('ko-KR')))selectedCharacters.delete(name);}
  const a=categoryPosts.filter(p=>{
    const tokens=deckTokens(p.title).map(x=>x.toLocaleLowerCase('ko-KR'));
-   return (!selectedAuthor||String(p.author_nickname||"알 수 없음").trim()===selectedAuthor) && (!guildWarMode||[...selectedCharacters].every(x=>tokens.includes(x.toLocaleLowerCase('ko-KR')))) && (!terms.length||terms.every(term=>normalizeGuideTitle(searchableDeckTitle(p.title)).includes(term)));
+   if(!(!selectedAuthor||String(p.author_nickname||"알 수 없음").trim()===selectedAuthor))return false;
+   if(guildWarMode&&![...selectedCharacters].every(x=>tokens.includes(x.toLocaleLowerCase('ko-KR'))))return false;
+   if(terms.length&&!terms.every(term=>normalizeGuideTitle(searchableDeckTitle(p.title)).includes(term)))return false;
+   if(pvpMode){
+     const d=parsePvpData(p.content??p.body??'');
+     if(!d)return false;
+     if(category==='일반결투장'&&pvpFormationFilter!=='전체'&&d.formation!==pvpFormationFilter)return false;
+     if(totalWarMode&&d.grade!==totalWarGrade)return false;
+   }
+   return true;
  });
  $('welcome').textContent=category==='전체'?'불사 공략실':category+' 공략';
  const previewCharacters=allCharacters.filter(n=>selectedCharacters.has(n)).concat(allCharacters.filter(n=>!selectedCharacters.has(n))).slice(0,CHARACTER_FILTER_PREVIEW);
@@ -1025,8 +1161,14 @@ function renderPosts(){
  const hiddenCount=allCharacters.length-visibleCharacters.length;
  const chips=guildWarMode?`<div class="character-filter"><div class="filter-heading">🔎 캐릭터별 공략 찾기</div><div class="filter-hint">여러 명을 선택하면 모두 포함된 덱만 나옵니다. · 제목에서 자동 생성</div><div class="filter-chips"><button class="filter-chip ${selectedCharacters.size===0?'selected':''}" onclick="clearCharacters()">전체</button>${visibleCharacters.map(n=>`<button class="filter-chip ${selectedCharacters.has(n)?'selected':''}" onclick='toggleCharacter(${JSON.stringify(n)})'>${heroFaceImg(n,'hero-face')}${esc(n)}</button>`).join('')}</div>${allCharacters.length>CHARACTER_FILTER_PREVIEW?`<button type="button" class="character-more-btn" onclick="toggleCharacterFilter()" aria-expanded="${characterFilterExpanded}" aria-label="캐릭터 필터 ${characterFilterExpanded?'접기':'펼치기'}">${characterFilterExpanded?'▲ 접기':`＋ ${hiddenCount}명 더보기 ▼`}</button>`:''}</div>`:'';
  const authorChips=`<div class="author-filter"><div class="author-filter-heading">✍️ 작성자 선택 <span style="font-size:10px;color:#93a1b2;font-weight:500">· 버튼을 누르면 해당 작성자 공략만 표시</span></div><div class="author-filter-chips"><button type="button" class="author-filter-chip ${!selectedAuthor?'selected':''}" onclick='selectGuideAuthor("")'>전체</button>${allAuthors.map(n=>`<button type="button" class="author-filter-chip ${selectedAuthor===n?'selected':''}" onclick='selectGuideAuthor(${JSON.stringify(n)})'>${esc(n)}</button>`).join('')}</div></div>`;
- const filters=chips+authorChips;
- if(!a.length){$('postList').innerHTML=filters+`<div class="card"><div class="small">${q||selectedCharacters.size||selectedAuthor?'조건에 맞는 공략이 없습니다.':'등록된 공략이 없습니다.'}</div></div>`;return;}
+ const pvpToolbar=pvpMode?renderPvpToolbar():'';
+ const filters=pvpToolbar+chips+authorChips;
+ if(!a.length){$('postList').innerHTML=filters+`<div class="card"><div class="small">${q||selectedCharacters.size||selectedAuthor?(pvpMode&&!q&&!selectedAuthor?(category==='총력전'?totalWarGrade+' 등급에 ':pvpFormationFilter==='전체'?'':pvpFormationFilter+' 진형에 '):'')+'조건에 맞는 공략이 없습니다.':'등록된 공략이 없습니다.'}</div></div>`;return;}
+ if(pvpMode){
+   $('postList').innerHTML=filters+`<div class="small" style="margin:0 0 10px">📚 공략 ${a.length}개</div>`+a.map(renderPostCard).join('');
+   markGuideFocus();
+   return;
+ }
  const groups=new Map();
  a.forEach(p=>{const key=deckGroupKey(p.title);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)});
  $('postList').innerHTML=filters+`<div class="small" style="margin:0 0 10px">📚 ${groups.size}개 덱 · 공략 ${a.length}개</div>`+[...groups.entries()].map(([key,group],deckIndex)=>{
@@ -1066,21 +1208,365 @@ function getImages(p){
 function addSameTitleById(id){
   const p=posts.find(x=>String(x.id)===String(id));
   if(!p){alert('공략 정보를 찾지 못했습니다. 새로고침 후 다시 눌러주세요.');return;}
-  openPostEditor(null,{category:p.category||p.cat||'길드전',title:p.title||''});
+  const preset={category:p.category||p.cat||'길드전',title:p.title||''};
+  if(preset.category==='총력전'){const d=parsePvpData(p.content??p.body??'');if(d&&d.grade)preset.grade=d.grade;}
+  openPostEditor(null,preset);
 }
 
+function renderPvpToolbar(){
+ if(category==='일반결투장'){
+  const pills=['전체',...PVP_FORMATIONS.map(f=>f.name)];
+  return `<div class="pvp-toolbar"><button type="button" class="btn pvp-add-btn" onclick="openPostEditor(null,{category:'일반결투장'})">＋ 공략 추가</button><div class="pvp-filter-label">📐 진형 필터</div><div class="pvp-filter-pills">${pills.map(n=>`<button type="button" class="pvp-pill ${pvpFormationFilter===n?'selected':''}" onclick='setPvpFormationFilter(${esc(JSON.stringify(n))})'>${esc(n)}</button>`).join('')}</div></div>`;
+ }
+ if(category==='총력전'){
+  return `<div class="pvp-toolbar"><button type="button" class="btn pvp-add-btn" onclick="openPostEditor(null,{category:'총력전',grade:totalWarGrade})">＋ 공략 추가</button><div class="pvp-filter-label">🏅 등급별 팀 편성</div><div class="pvp-grade-tabs">${TOTAL_WAR_GRADES.map(g=>`<button type="button" class="pvp-grade-tab ${totalWarGrade===g.name?'selected':''}" onclick='setTotalWarGrade(${esc(JSON.stringify(g.name))})'><b>${esc(g.name)}</b><small>${g.teams}팀</small></button>`).join('')}</div></div>`;
+ }
+ return '';
+}
+function setPvpFormationFilter(name){pvpFormationFilter=name;renderPosts();}
+function setTotalWarGrade(grade){totalWarGrade=grade;renderPosts();}
+
+// ── 🥊 일반결투장 · 🏆 총력전 데이터 (DB 스키마 무변경: content 안 JSON 마커) ──
+const PVP_FORMATIONS=[
+ {name:'보호 진형',back:1,front:4},
+ {name:'기본 진형',back:3,front:2},
+ {name:'밸런스 진형',back:2,front:3},
+ {name:'공격 진형',back:4,front:1}
+];
+const PVP_FORMATION_MAP=Object.fromEntries(PVP_FORMATIONS.map(f=>[f.name,f]));
+const TOTAL_WAR_GRADES=[
+ {name:'일반',teams:2},
+ {name:'고급',teams:3},
+ {name:'희귀',teams:4},
+ {name:'전설',teams:5}
+];
+function pvpFormation(name){return PVP_FORMATION_MAP[name]||PVP_FORMATION_MAP['기본 진형'];}
+function totalWarTeamCount(grade){const g=TOTAL_WAR_GRADES.find(x=>x.name===grade);return g?g.teams:2;}
+function pvpResizeSlots(arr,n){const out=Array.isArray(arr)?arr.slice(0,n).map(x=>String(x||'')):[];while(out.length<n)out.push('');return out;}
+function pvpNormalizeTeam(t){
+ const f=pvpFormation(t?.formation);
+ return {
+   label:String(t?.label||'').slice(0,20),
+   formation:f.name,
+   back:pvpResizeSlots(t?.back,f.back),
+   front:pvpResizeSlots(t?.front,f.front),
+   pet:String(t?.pet||'').slice(0,30),
+   skill:String(t?.skill||'').slice(0,200),
+   memo:String(t?.memo||'').slice(0,500)
+ };
+}
+function pvpNormalizeData(obj){
+ if(!obj||typeof obj!=='object')return null;
+ if(obj.type==='총력전'||Array.isArray(obj.teams)){
+   const grade=TOTAL_WAR_GRADES.some(g=>g.name===obj.grade)?obj.grade:'일반';
+   const n=totalWarTeamCount(grade);
+   const teams=Array.from({length:n},(_,i)=>pvpNormalizeTeam((obj.teams||[])[i]));
+   return {v:1,type:'총력전',grade,teams};
+ }
+ if(obj.type==='일반결투장'){
+   const t=pvpNormalizeTeam(obj);
+   return {v:1,type:'일반결투장',formation:t.formation,back:t.back,front:t.front,pet:t.pet,skill:t.skill,memo:t.memo};
+ }
+ return null;
+}
+function pvpEncode(s){return encodeURIComponent(s).replace(/-/g,'%2D');}
+function pvpMarker(data){return '<!--BULSA_PVP:'+pvpEncode(JSON.stringify(data))+'-->';}
+function parsePvpData(content){
+ const m=String(content||'').match(/<!--BULSA_PVP:([\s\S]*?)-->/);
+ if(!m)return null;
+ try{return pvpNormalizeData(JSON.parse(decodeURIComponent(m[1])));}catch(e){return null;}
+}
+function pvpStripMarker(content){return String(content||'').replace(/\s*<!--BULSA_PVP:[\s\S]*?-->\s*/g,'\n').trim();}
+function stripGuideMarkers(content){return bulkStripMarker(pvpStripMarker(content));}
+function pvpSlotText(arr){return (arr||[]).map(x=>String(x||'').trim()).filter(Boolean).join(', ')||'미배치';}
+function pvpFormationLine(t){
+ const f=pvpFormation(t.formation);
+ return `${f.name} (후열 ${f.back} / 전열 ${f.front}) · 후열: ${pvpSlotText(t.back)} · 전열: ${pvpSlotText(t.front)}`;
+}
+function pvpSummaryText(data){
+ const d=pvpNormalizeData(data);if(!d)return '';
+ const extras=t=>{const out=[];if(t.pet)out.push(`펫: ${t.pet}`);if(t.skill)out.push(`스킬: ${t.skill}`);if(t.memo)out.push(`메모: ${t.memo}`);return out;};
+ if(d.type==='일반결투장')return [`진형: ${pvpFormationLine(d)}`,...extras(d)].join('\n');
+ const lines=[`등급: ${d.grade} (${d.teams.length}팀)`];
+ d.teams.forEach((t,i)=>{
+   lines.push(`${i+1}팀${t.label?' · '+t.label:''} — ${pvpFormationLine(t)}`);
+   extras(t).forEach(x=>lines.push(`  ${x}`));
+ });
+ return lines.join('\n');
+}
+function pvpFormationColumn(data){
+ const d=pvpNormalizeData(data);if(!d)return '';
+ if(d.type==='일반결투장')return d.formation;
+ const forms=[...new Set(d.teams.map(t=>t.label?`${t.label} ${t.formation}`:t.formation))];
+ return `${d.grade} ${d.teams.length}팀 · ${forms.join(' / ')}`;
+}
+function pvpFindDuplicates(data){
+ const d=pvpNormalizeData(data);if(!d)return [];
+ const teams=d.type==='총력전'?d.teams:[d];
+ const map=new Map();
+ teams.forEach((t,ti)=>{
+   const add=(row,arr)=>(arr||[]).forEach((name,si)=>{
+     const nm=String(name||'').trim();if(!nm)return;
+     const k=heroFaceFile(nm)||heroFaceKey(nm)||nm.toLowerCase();
+     if(!map.has(k))map.set(k,{name:nm,places:[]});
+     map.get(k).places.push(teams.length>1?`${ti+1}팀 ${row} ${si+1}번`:`${row} ${si+1}번`);
+   });
+   add('후열',t.back);add('전열',t.front);
+ });
+ return [...map.values()].filter(x=>x.places.length>1);
+}
+
+// ── 진형 배치 카드 렌더링 ──
+function pvpHeroTileHtml(name){
+ const nm=String(name||'').trim();
+ if(!nm)return `<div class="pvp-tile empty"><span class="pvp-tile-face">—</span><span class="pvp-tile-name">미배치</span></div>`;
+ const file=heroFaceFile(nm);
+ return `<div class="pvp-tile"><span class="pvp-tile-face">${file?`<img src="heroes/${file}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`:'<i>?</i>'}</span><span class="pvp-tile-name">${esc(nm)}</span></div>`;
+}
+function pvpBoardHtml(t){
+ const f=pvpFormation(t.formation);
+ const side=(arr,count,label,cls)=>`<div class="pvp-side ${cls}"><div class="pvp-side-head"><span>${label}</span><b>${count}</b></div><div class="pvp-tiles pvp-count-${count}">${Array.from({length:count},(_,i)=>pvpHeroTileHtml(arr[i])).join('')}</div></div>`;
+ return `<div class="pvp-board">${side(t.back,f.back,'후열 (BACK)','back')}<div class="pvp-board-divider"></div>${side(t.front,f.front,'전열 (FRONT)','front')}</div>`;
+}
+function pvpFormationBadge(name){
+ const f=pvpFormation(name);
+ return `<span class="pvp-form-badge"><i class="pvp-badge-dot back"></i><i class="pvp-badge-dot front"></i>${esc(f.name)} <small>후열 ${f.back} · 전열 ${f.front}</small></span>`;
+}
+function pvpPetHtml(petName){
+ const nm=String(petName||'').trim();if(!nm)return '';
+ const p=PET_LIST.find(x=>heroFaceKey(x.name)===heroFaceKey(nm));
+ return `<div class="pvp-extra pvp-pet"><span class="pvp-extra-label">🐾 펫</span>${p?`<img class="pvp-pet-img" src="pets/${p.file}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}<span class="pvp-extra-text">${esc(nm)}</span></div>`;
+}
+function pvpExtrasHtml(t){
+ let s='';
+ if(t.pet)s+=pvpPetHtml(t.pet);
+ if(t.skill)s+=`<div class="pvp-extra"><span class="pvp-extra-label">⚡ 스킬 예약</span><span class="pvp-extra-text">${esc(t.skill)}</span></div>`;
+ if(t.memo)s+=`<div class="pvp-extra"><span class="pvp-extra-label">📝 메모</span><span class="pvp-extra-text">${esc(t.memo)}</span></div>`;
+ return s?`<div class="pvp-extras">${s}</div>`:'';
+}
+function pvpDupHtml(dups){
+ if(!dups||!dups.length)return '';
+ return `<div class="pvp-dup-warn">⚠️ 영웅 중복: ${dups.map(d=>`${esc(d.name)} (${esc(d.places.join(', '))})`).join(' · ')}</div>`;
+}
+function pvpCardHtml(data){
+ const d=pvpNormalizeData(data);if(!d)return '';
+ if(d.type==='일반결투장'){
+   return `<div class="pvp-card"><div class="pvp-card-head">${pvpFormationBadge(d.formation)}</div>${pvpDupHtml(pvpFindDuplicates(d))}${pvpBoardHtml(d)}${pvpExtrasHtml(d)}</div>`;
+ }
+ return `<div class="pvp-card"><div class="pvp-tw-head"><span class="pvp-tw-badge">🏆 ${esc(d.grade)} · ${d.teams.length}팀 편성</span></div>${pvpDupHtml(pvpFindDuplicates(d))}${d.teams.map((t,i)=>`<div class="pvp-team"><div class="pvp-team-head"><span class="pvp-team-no">${i+1}팀</span>${t.label?`<b class="pvp-team-label">${esc(t.label)}</b>`:''}${pvpFormationBadge(t.formation)}</div>${pvpBoardHtml(t)}${pvpExtrasHtml(t)}</div>`).join('')}</div>`;
+}
+
+// ── 작성/수정 모달 (PVP + 기존 카테고리 공용) ──
+function syncEditorDom(){
+ const st=pvpEditor;if(!st)return;
+ const t=$('pTitle');if(t&&typeof t.value==='string')st.title=t.value;
+ const s=$('pStatus');if(s&&typeof s.value==='string')st.status=s.value;
+ if(!PVP_CATS.includes(st.category)){
+   const f=$('pFormation');if(f&&typeof f.value==='string')st.formation=f.value;
+   const b=$('pBody');if(b&&typeof b.value==='string')st.body=b.value;
+ }
+}
+function fileCountText(){const oldCount=pvpEditor?.old?getImages(pvpEditor.old).length:0;const n=pvpEditor?.files?.length||0;if(n)return `${n}장 선택됨`+(oldCount?` · 기존 사진 ${oldCount}장 유지`:'');return oldCount?`기존 사진 ${oldCount}장 · 새 사진을 선택하면 추가됩니다.`:'선택된 사진 없음';}
+function editorSetFiles(files){if(pvpEditor)pvpEditor.files=Array.from(files||[]);const el=$('fileCount');if(el)el.textContent=fileCountText();}
 function openPostEditor(p=null,preset=null){
- $('modalBox').innerHTML=`<h2>${p?'공략 수정':'공략 작성'}</h2><select id="pCat"><option>길드전</option><option>공성전</option><option>파괴신</option></select><input id="pTitle" placeholder="제목" value="${esc(p?.title||preset?.title||'')}"><input id="pFormation" placeholder="진형 (예: 기본 진형, 보호 진형)" value="${esc(p?.formation||'')}"><textarea id="pBody" placeholder="공략 내용">${esc(bulkStripMarker(p?.content??p?.body??''))}</textarea><div class="upload-note" style="color:#d9b06a">🐾 조합 줄 끝에 <b>+ 제오</b>처럼 펫 이름을 적으면 카드에 펫 얼굴이 함께 표시됩니다.</div><label style="display:block;font-weight:900;margin-top:4px">🏷️ 공략 상태</label><select id="pStatus"><option value="검증완료">✅ 검증완료</option><option value="테스트중">🧪 테스트중</option><option value="구버전">⚠️ 구버전</option></select><label class="upload-label" for="pImages">📷 사진 선택 (여러 장 가능)</label><input id="pImages" type="file" accept="image/*" multiple style="display:none" onchange="showFileCount()"><div id="fileCount" class="upload-note">${p&&getImages(p).length?'기존 사진 '+getImages(p).length+'장 · 새 사진을 선택하면 추가됩니다.':'선택된 사진 없음'}</div><button class="btn" onclick="savePost('${p?.id||''}')">저장</button><div style="height:8px"></div><button class="btn secondary" onclick="closeModal()">취소</button>`;
+ const defaultCat=PVP_CATS.includes(category)?category:'길드전';
+ const raw=p?(p.category||p.cat||'길드전'):(preset?.category||defaultCat);
+ let cat=raw==='강림'?'공성전':raw;
+ if(!['길드전','공성전','파괴신','일반결투장','총력전'].includes(cat))cat='길드전';
+ const content=p?(p.content??p.body??''):'';
+ const parsed=p?parsePvpData(content):null;
+ const state={
+   editingId:p?.id||null,
+   old:p||null,
+   category:cat,
+   title:p?.title||preset?.title||'',
+   status:p?.status||'검증완료',
+   files:[],
+   formation:p?.formation||'',
+   body:p?bulkStripMarker(pvpStripMarker(content)):'',
+   pvp:null,
+   picker:null
+ };
+ if(cat==='일반결투장')state.pvp=(parsed&&parsed.type==='일반결투장')?parsed:pvpNormalizeData({type:'일반결투장',formation:'기본 진형'});
+ else if(cat==='총력전'){
+   if(parsed&&parsed.type==='총력전')state.pvp=parsed;
+   else{const grade=(preset&&preset.grade)||totalWarGrade;state.pvp=pvpNormalizeData({type:'총력전',grade,teams:[]});}
+ }
+ pvpEditor=state;
+ renderPvpEditorModal();
+}
+function renderPvpEditorModal(){
+ const st=pvpEditor;if(!st)return;
+ const box=$('modalBox');if(!box)return;
+ if(st.picker){
+   box.innerHTML=renderHeroPickerHtml(st.picker);
+   box.scrollTop=0;
+ }else{
+   syncEditorDom();
+   const restore=st.restoreScroll;st.restoreScroll=undefined;
+   const scroll=restore!=null?restore:(box.scrollTop||0);
+   box.innerHTML=renderEditorHtml();
+   box.scrollTop=scroll;
+ }
  $('modal').classList.remove('hidden');
- if(p){
-  $('pCat').value=(p.category||p.cat)==='강림'?'공성전':(p.category||p.cat||'길드전');
-}else if(preset){
-  $('pCat').value=(preset.category==='강림'?'공성전':preset.category||'길드전');
-}else if(category==='길드전'||category==='공성전'||category==='파괴신'){
-  $('pCat').value=category;
 }
+function renderEditorHtml(){
+ const st=pvpEditor;
+ const isPvp=PVP_CATS.includes(st.category);
+ const cats=[['길드전','⚔️'],['일반결투장','🥊'],['총력전','🏆'],['공성전','🏰'],['파괴신','💀']];
+ let html=`<h2>${st.editingId?'공략 수정':'공략 작성'}</h2>`;
+ html+=`<label class="pvp-label">카테고리</label><select id="pCat" onchange="changeEditorCategory(this.value)">${cats.map(([c,ic])=>`<option value="${c}" ${c===st.category?'selected':''}>${ic} ${c}</option>`).join('')}</select>`;
+ html+=`<input id="pTitle" placeholder="제목" value="${esc(st.title)}" oninput="pvpEditor.title=this.value">`;
+ if(isPvp){
+   html+=renderPvpEditorSection();
+ }else{
+   html+=`<input id="pFormation" placeholder="진형 (예: 기본 진형, 보호 진형)" value="${esc(st.formation)}" oninput="pvpEditor.formation=this.value"><textarea id="pBody" placeholder="공략 내용" oninput="pvpEditor.body=this.value">${esc(st.body)}</textarea><div class="upload-note" style="color:#d9b06a">🐾 조합 줄 끝에 <b>+ 제오</b>처럼 펫 이름을 적으면 카드에 펫 얼굴이 함께 표시됩니다.</div>`;
+ }
+ html+=`<label style="display:block;font-weight:900;margin-top:4px">🏷️ 공략 상태</label><select id="pStatus" onchange="pvpEditor.status=this.value"><option value="검증완료" ${st.status==='검증완료'?'selected':''}>✅ 검증완료</option><option value="테스트중" ${st.status==='테스트중'?'selected':''}>🧪 테스트중</option><option value="구버전" ${st.status==='구버전'?'selected':''}>⚠️ 구버전</option></select>`;
+ html+=`<label class="upload-label" for="pImages">📷 사진 선택 (여러 장 가능)</label><input id="pImages" type="file" accept="image/*" multiple style="display:none" onchange="editorSetFiles(this.files)"><div id="fileCount" class="upload-note">${fileCountText()}</div>`;
+ html+=`<button class="btn" onclick="${isPvp?'savePvpPost()':`savePost('${st.editingId||''}')`}">저장</button><div style="height:8px"></div><button class="btn secondary" onclick="closeModal()">취소</button>`;
+ if(isPvp)html+=`<datalist id="pvpPetList">${PET_LIST.map(p=>`<option value="${esc(p.name)}"></option>`).join('')}</datalist>`;
+ return html;
 }
-function showFileCount(){const n=$('pImages').files.length;$('fileCount').textContent=n?`${n}장 선택됨`:'선택된 사진 없음'}
+function changeEditorCategory(cat){
+ const st=pvpEditor;if(!st)return;
+ syncEditorDom();
+ st.category=cat;
+ if(cat==='일반결투장'&&st.pvp?.type!=='일반결투장')st.pvp=pvpNormalizeData({type:'일반결투장',formation:'기본 진형'});
+ if(cat==='총력전'&&st.pvp?.type!=='총력전')st.pvp=pvpNormalizeData({type:'총력전',grade:totalWarGrade,teams:[]});
+ renderPvpEditorModal();
+}
+function formationMiniHtml(f){
+ const dots=(n,cls)=>`<span class="pvp-mini-col ${cls}">${Array.from({length:n},()=>'<i class="pvp-mini-dot"></i>').join('')}</span>`;
+ return `<span class="pvp-mini" aria-hidden="true">${dots(f.back,'back')}<span class="pvp-mini-div"></span>${dots(f.front,'front')}</span>`;
+}
+function renderFormationChooser(selected,teamIdx){
+ return `<div class="pvp-form-grid">${PVP_FORMATIONS.map(f=>`<button type="button" class="pvp-form-btn ${f.name===selected?'selected':''}" onclick='pvpSetFormation(${teamIdx},${esc(JSON.stringify(f.name))})'>${formationMiniHtml(f)}<b>${esc(f.name)}</b><small>후열 ${f.back} · 전열 ${f.front}</small></button>`).join('')}</div>`;
+}
+function renderSlotPanels(teamIdx,t){
+ const f=pvpFormation(t.formation);
+ const panel=(row,arr,count,label,cls)=>{
+   let s=`<div class="pvp-edit-panel ${cls}"><div class="pvp-panel-head"><b class="pvp-panel-label">${label}</b><span class="pvp-panel-count">${count}</span></div><div class="pvp-edit-slots">`;
+   for(let i=0;i<count;i++){
+     const name=String(arr[i]||'').trim();
+     const file=name?heroFaceFile(name):'';
+     s+=`<button type="button" class="pvp-slot-btn ${name?'filled':''}" onclick="openHeroPicker(${teamIdx},'${row}',${i})">`+(name?`${file?`<img class="pvp-face" src="heroes/${file}" alt="" onerror="this.style.display='none'">`:`<span class="pvp-face empty-face">?</span>`}<span class="pvp-slot-name">${esc(name)}</span>`:`<span class="pvp-slot-plus">＋</span><span class="pvp-slot-name">영웅 선택</span>`)+`</button>`;
+   }
+   s+=`</div></div>`;return s;
+ };
+ return `<div class="pvp-edit-cols">${panel('back',t.back,f.back,'후열 (BACK)','back')}${panel('front',t.front,f.front,'전열 (FRONT)','front')}</div>`;
+}
+function renderTeamExtras(teamIdx,t){
+ return `<label class="pvp-label">🐾 펫</label><input list="pvpPetList" maxlength="30" value="${esc(t.pet||'')}" placeholder="펫 이름 (예: 제오)" oninput="pvpSetField(${teamIdx},'pet',this.value)">`
+  +`<label class="pvp-label">⚡ 스킬 예약 순서</label><input maxlength="200" value="${esc(t.skill||'')}" placeholder="예: 1번 스킬 → 2번 → 각성기" oninput="pvpSetField(${teamIdx},'skill',this.value)">`
+  +`<label class="pvp-label">📝 메모</label><textarea class="pvp-memo" maxlength="500" placeholder="운용 메모 (예: 선 2스킬 후 상대 후열 저격)" oninput="pvpSetField(${teamIdx},'memo',this.value)">${esc(t.memo||'')}</textarea>`;
+}
+function renderTeamEditor(i,t){
+ return `<div class="pvp-team-edit"><div class="pvp-team-edit-head"><span class="pvp-team-no">${i+1}팀</span><input class="pvp-team-label-input" maxlength="20" value="${esc(t.label||'')}" placeholder="팀 라벨 (예: 마덱, 만능덱)" oninput="pvpSetField(${i},'label',this.value)"></div>${renderFormationChooser(t.formation,i)}${renderSlotPanels(i,t)}${renderTeamExtras(i,t)}</div>`;
+}
+function renderPvpEditorSection(){
+ const st=pvpEditor,p=st.pvp;
+ if(!p)return '';
+ if(p.type==='일반결투장'){
+   return `<div class="pvp-editor-box"><div class="pvp-editor-title">📐 진형 선택 <small>진형을 바꾸면 슬롯이 바로 바뀝니다</small></div>${renderFormationChooser(p.formation,-1)}${renderSlotPanels(-1,p)}${renderTeamExtras(-1,p)}</div>`;
+ }
+ let html=`<div class="pvp-editor-box"><div class="pvp-editor-title">🏅 등급 <small>등급마다 팀 수가 달라집니다</small></div><div class="pvp-grade-picker">${TOTAL_WAR_GRADES.map(g=>`<button type="button" class="pvp-grade-btn ${p.grade===g.name?'selected':''}" onclick='pvpSetGrade(${esc(JSON.stringify(g.name))})'><b>${esc(g.name)}</b><small>${g.teams}팀</small></button>`).join('')}</div><div id="pvpDupBox">${pvpDupHtml(pvpFindDuplicates(p))}</div></div>`;
+ p.teams.forEach((t,i)=>{html+=renderTeamEditor(i,t);});
+ return html;
+}
+function pvpSetFormation(teamIdx,name){
+ const st=pvpEditor;if(!st||!st.pvp)return;
+ syncEditorDom();
+ const f=pvpFormation(name);
+ if(st.pvp.type==='일반결투장'&&teamIdx<0){st.pvp=pvpNormalizeData({...st.pvp,formation:f.name});}
+ else if(st.pvp.type==='총력전'&&teamIdx>=0&&st.pvp.teams[teamIdx]){st.pvp.teams[teamIdx]=pvpNormalizeTeam({...st.pvp.teams[teamIdx],formation:f.name});}
+ renderPvpEditorModal();
+}
+function pvpSetGrade(grade){
+ const st=pvpEditor;if(!st||st.pvp?.type!=='총력전')return;
+ syncEditorDom();
+ const n=totalWarTeamCount(grade);
+ const old=st.pvp.teams||[];
+ const teams=Array.from({length:n},(_,i)=>old[i]?pvpNormalizeTeam(old[i]):pvpNormalizeTeam({formation:'기본 진형'}));
+ st.pvp={v:1,type:'총력전',grade,teams};
+ renderPvpEditorModal();
+}
+function pvpSetField(teamIdx,key,value){
+ const st=pvpEditor;if(!st||!st.pvp)return;
+ if(teamIdx<0){if(st.pvp.type==='일반결투장')st.pvp[key]=value;return;}
+ const t=st.pvp.teams?.[teamIdx];if(t)t[key]=value;
+}
+function pvpSlotValue(pk){
+ const p=pvpEditor?.pvp;if(!p)return '';
+ if(p.type==='일반결투장')return (pk.row==='back'?p.back:p.front)[pk.slot]||'';
+ const t=p.teams[pk.teamIdx];if(!t)return '';
+ return (pk.row==='back'?t.back:t.front)[pk.slot]||'';
+}
+function openHeroPicker(teamIdx,row,slot){
+ const st=pvpEditor;if(!st)return;
+ syncEditorDom();
+ st.editorScroll=$('modalBox')?.scrollTop||0;
+ st.picker={teamIdx,row,slot};
+ renderPvpEditorModal();
+}
+function closeHeroPicker(){const st=pvpEditor;if(!st)return;st.restoreScroll=st.editorScroll||0;st.picker=null;renderPvpEditorModal();}
+function renderHeroPickerHtml(pk){
+ const st=pvpEditor,p=st.pvp;
+ const row=pk.row==='back'?'후열':'전열';
+ let ctx='';
+ if(p&&p.type==='총력전'){const t=p.teams[pk.teamIdx];ctx=`${pk.teamIdx+1}팀${t&&t.label?' · '+t.label:''} · ${row} ${pk.slot+1}번 슬롯`;}
+ else ctx=`일반결투장 · ${row} ${pk.slot+1}번 슬롯`;
+ const current=pvpSlotValue(pk);
+ const names=Object.keys(HERO_FACE_FILES).sort((a,b)=>a.localeCompare(b,'ko'));
+ return `<h2>🥊 영웅 선택</h2><div class="small" style="margin-bottom:6px">${esc(ctx)}</div><div class="pvp-picker-tools"><input id="pickerSearch" placeholder="🔎 영웅 이름 검색" oninput="filterHeroPicker(this.value)" autocomplete="off"><button type="button" class="mini-btn" onclick="pvpClearSlot()">🧹 비우기</button><button type="button" class="mini-btn" onclick="closeHeroPicker()">← 돌아가기</button></div><div id="heroPickerGrid" class="hero-picker-grid">${names.map(n=>{const f=HERO_FACE_FILES[n];const sel=current&&heroFaceKey(current)===heroFaceKey(n)?'selected':'';return `<button type="button" class="hero-pick-btn ${sel}" data-name="${esc(heroFaceKey(n))}" onclick='pvpPickHero(${esc(JSON.stringify(n))})'><img src="heroes/${f}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span>${esc(n)}</span></button>`;}).join('')}</div><div id="pickerEmpty" class="small hidden" style="margin-top:8px">검색 결과가 없습니다.</div>`;
+}
+function filterHeroPicker(q){
+ const key=heroFaceKey(q);let shown=0;
+ document.querySelectorAll('#heroPickerGrid .hero-pick-btn').forEach(btn=>{const ok=!key||(btn.dataset.name||'').includes(key);btn.classList.toggle('hidden',!ok);if(ok)shown++;});
+ const empty=$('pickerEmpty');if(empty)empty.classList.toggle('hidden',shown>0);
+}
+function pvpPickHero(name){
+ const st=pvpEditor,pk=st?.picker;if(!pk||!st.pvp)return;
+ const p=st.pvp;
+ if(p.type==='일반결투장'){(pk.row==='back'?p.back:p.front)[pk.slot]=name;}
+ else{const t=p.teams[pk.teamIdx];if(t)(pk.row==='back'?t.back:t.front)[pk.slot]=name;}
+ st.restoreScroll=st.editorScroll||0;st.picker=null;
+ renderPvpEditorModal();
+}
+function pvpClearSlot(){
+ const st=pvpEditor,pk=st?.picker;if(!pk||!st.pvp)return;
+ const p=st.pvp;
+ if(p.type==='일반결투장'){(pk.row==='back'?p.back:p.front)[pk.slot]='';}
+ else{const t=p.teams[pk.teamIdx];if(t)(pk.row==='back'?t.back:t.front)[pk.slot]='';}
+ st.restoreScroll=st.editorScroll||0;st.picker=null;
+ renderPvpEditorModal();
+}
+async function savePvpPost(){
+ if(!member?.approved)return alert('승인된 길드원만 작성할 수 있습니다.');
+ const st=pvpEditor;if(!st)return;
+ const title=($('pTitle')?.value||st.title||'').trim();
+ if(!title)return alert('제목을 입력하세요.');
+ const pdata=pvpNormalizeData(st.pvp);
+ if(!pdata)return alert('진형 정보를 확인해주세요.');
+ const old=st.editingId?posts.find(x=>String(x.id)===String(st.editingId)):null;
+ if(st.editingId&&!member.is_admin&&String(old?.author_id)!==String(member.id))return alert('자기가 작성한 공략만 수정할 수 있습니다.');
+ const btn=document.querySelector('#modalBox .btn:not(.secondary)');if(btn){btn.disabled=true;btn.textContent='저장 중...'}
+ try{
+   const files=st.files?.length?st.files:Array.from($('pImages')?.files||[]);
+   const newUrls=await uploadImages(files);
+   const allUrls=[...getImages(old||{}),...newUrls];
+   const summary=pvpSummaryText(pdata);
+   const content=summary+'\n\n'+pvpMarker(pdata);
+   const payload={category:pdata.type,title,formation:pvpFormationColumn(pdata),content,status:st.status||'검증완료',author_id:old?.author_id||member.id,updated_at:new Date().toISOString()};
+   payload.image_url=allUrls.length?JSON.stringify(allUrls):null;
+   const res=st.editingId?await sb.from('guides').update(payload).eq('id',st.editingId):await sb.from('guides').insert(payload);
+   if(res.error)throw res.error;
+   closeModal();await loadPosts();if(!$('adminView').classList.contains('hidden'))await renderAdmin();
+ }catch(e){alert('저장 오류: '+(e?.message||e))}
+ finally{if(btn){btn.disabled=false;btn.textContent='저장'}}
+}
+
+function showFileCount(){editorSetFiles($('pImages')?.files||[])}
 async function uploadImages(files){
  const urls=[];
  for(const file of files){
@@ -1101,7 +1587,8 @@ async function savePost(id){
  if(id && !member.is_admin && String(old?.author_id)!==String(member.id))return alert('자기가 작성한 공략만 수정할 수 있습니다.');
  const btn=document.querySelector('#modalBox .btn'); if(btn){btn.disabled=true;btn.textContent='저장 중...'}
  try{
-   const newUrls=await uploadImages(Array.from($('pImages').files||[]));
+   const uploadFiles=pvpEditor?.files?.length?pvpEditor.files:Array.from($('pImages')?.files||[]);
+   const newUrls=await uploadImages(uploadFiles);
    const allUrls=[...getImages(old||{}),...newUrls];
    const linkedMarker=old?String(old.content??old.body??'').match(/\[불사시트연동:[^\]]+\]/)?.[0]:null;
    const preservedContent=linkedMarker?content+'\n\n'+linkedMarker:content;
